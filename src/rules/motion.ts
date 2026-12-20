@@ -1,4 +1,4 @@
-import type { BoardCell, ChessBoard } from '../types.ts';
+import type { BoardCell, ChessBoard } from '../core/types.ts';
 
 export interface PieceMotion {
   id: number;

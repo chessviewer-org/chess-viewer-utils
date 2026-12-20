@@ -43,4 +43,23 @@ export {
   validateFENDetailed,
   type PositionContext,
 } from './position.ts';
-export { isChessBoard, type BoardCell, type ChessBoard } from '../types.ts';
+export {
+  canShift,
+  mirrorBoard,
+  mirrorBoardA1H8,
+  mirrorBoardA8H1,
+  mirrorBoardUpDown,
+  otherSide,
+  reverseColours,
+  rotateBoardHalf,
+  rotateBoardLeft,
+  rotateBoardRight,
+  shiftBoard,
+  swapColours,
+  swappedCell,
+  withoutRights,
+  type MirrorAxis,
+  type ShiftDirection,
+  type Turn,
+} from './transforms.ts';
+export { isChessBoard, type BoardCell, type ChessBoard } from '../core/types.ts';

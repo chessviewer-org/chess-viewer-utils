@@ -6,6 +6,8 @@ export default defineConfig({
     'rules/index': 'src/rules/index.ts',
     'fairy/index': 'src/fairy/index.ts',
     'popeye/index': 'src/popeye/index.ts',
+    'pgn/index': 'src/pgn/index.ts',
+    'latex/index': 'src/latex/index.ts',
   },
   format: ['esm', 'cjs'],
   target: 'es2022',

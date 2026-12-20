@@ -4,7 +4,7 @@ import {
   parseFEN as parseStandardFEN,
   validateFENDetailed as validateStandardFEN,
   type ValidationResult
-} from '../fen.ts';
+} from '../fen/notation.ts';
 
 import {
   isCompositionSymbol,
@@ -18,8 +18,8 @@ import {
   type PopeyeDocument,
   serializePopeye
 } from '../popeye/document/index.ts';
-import type { BoardCell, ChessBoard } from '../types.ts';
-import { memoizeString } from '../memoize.ts';
+import type { BoardCell, ChessBoard } from '../core/types.ts';
+import { memoizeString } from '../core/memoize.ts';
 
 import { baseCells, boardToFEN } from './board-cells.ts';
 import { parseNamedCell } from './cells.ts';

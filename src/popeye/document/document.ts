@@ -5,7 +5,7 @@ import {
   popeyeLookup
 } from '../language.ts';
 import { type PopeyeLanguage, popeyeLanguage } from '../translation/index.ts';
-import type { ChessBoard } from '../../types.ts';
+import type { ChessBoard } from '../../core/types.ts';
 
 export interface PopeyeCommand {
   keyword: string;

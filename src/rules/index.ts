@@ -25,4 +25,4 @@ export {
   type BoardAnimation,
   type PieceMotion,
 } from './motion.ts';
-export { isChessBoard, type BoardCell, type ChessBoard } from '../types.ts';
+export { isChessBoard, type BoardCell, type ChessBoard } from '../core/types.ts';

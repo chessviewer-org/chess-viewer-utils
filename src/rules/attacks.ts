@@ -1,4 +1,4 @@
-import type { ChessBoard } from '../types.ts';
+import type { ChessBoard } from '../core/types.ts';
 
 import { inside, opponent, type Position } from './chess-position.ts';
 import { type Color, pieceOf, type Spec, SPECS } from './pieces.ts';

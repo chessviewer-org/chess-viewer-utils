@@ -62,3 +62,36 @@ export {
   translatePopeye,
 } from './translation/index.ts';
 export { POPEYE_FOREIGN_TABLES } from './translation/languages/index.ts';
+export {
+  METADATA_KEYS,
+  applyProblem,
+  isProblemDirty,
+  problemStatus,
+  readProblem,
+  type ApplyResult,
+  type MetadataKey,
+  type ProblemError,
+  type ProblemFields,
+} from './problem.ts';
+export {
+  assertNativePieces,
+  buildAnalysisInput,
+  compositionStipulation,
+  popeyeFenOptions,
+} from './solver/input.ts';
+export {
+  analysisProblemError,
+  decodePreviewMove,
+  solutionLines,
+  type PopeyeMove,
+} from './solver/output.ts';
+export {
+  DEFAULT_ANALYSIS_SETTINGS,
+  POPEYE_VERSION,
+  type AnalysisSettings,
+} from './solver/settings.ts';
+export type {
+  PreviewMove,
+  SolutionLine,
+  SolutionVariation,
+} from './solver/types.ts';

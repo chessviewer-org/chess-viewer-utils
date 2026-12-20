@@ -2,7 +2,7 @@ import { parseCellCode } from '../../fairy/board-cells.ts';
 import { parseNamedCell } from '../../fairy/cells.ts';
 import { isCompositionSymbol } from '../composition-symbols.ts';
 import { translatePopeye } from '../translation/index.ts';
-import type { BoardCell, ChessBoard } from '../../types.ts';
+import type { BoardCell, ChessBoard } from '../../core/types.ts';
 
 import {
   DEFAULT_FEN_METADATA,

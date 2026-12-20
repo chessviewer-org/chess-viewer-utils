@@ -1,7 +1,7 @@
 import { boardToFEN } from '../fairy/board-cells.ts';
 import { parseFEN, positionContext } from '../fairy/position.ts';
 import type { BoardAnimation } from './motion.ts';
-import type { ChessBoard } from '../types.ts';
+import type { ChessBoard } from '../core/types.ts';
 
 import { orthodoxMoveAnimation } from './animation.ts';
 import { positionProblem } from './legality.ts';

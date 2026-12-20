@@ -43,11 +43,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Run tests
-        run: npm test
-
-      - name: Build
-        run: npm run build
+      - name: Validate
+        run: npm run validate
 
       # Authentication to npm uses OIDC (npm Trusted Publisher), not a token.
       # Requires the id-token: write permission above and npm >= 11.5.1.

@@ -1,6 +1,6 @@
 import { fairyAttribute, fairyWalk, namedCell } from '../../fairy/cells.ts';
 import { POPEYE_COLOURS, popeyeLookup } from '../language.ts';
-import type { BoardCell, ChessBoard } from '../../types.ts';
+import type { BoardCell, ChessBoard } from '../../core/types.ts';
 
 const COLORS = { White: 'w', Black: 'b', Neutral: 'n' } as const;
 const ARRAY_PIECES = 'RSBQKBSR';

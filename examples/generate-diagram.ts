@@ -1,10 +1,10 @@
 /**
  * Render a FEN string to a self-contained SVG diagram and write it to disk.
  *
- *   npx tsx examples/generate-diagram.ts
+ *   node examples/generate-diagram.ts
  */
 import { writeFileSync } from 'node:fs';
-import { generateDiagram, STARTING_FEN, getBoardTheme } from '../src/index.js';
+import { generateDiagram, STARTING_FEN, getBoardTheme } from '../src/index.ts';
 
 const theme = getBoardTheme('ocean')!;
 

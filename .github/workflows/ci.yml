@@ -52,18 +52,11 @@ jobs:
         run: npm run build
 
       - name: Smoke-test every entry point (ESM and CJS)
-        run: node scripts/smoke.mjs
+        run: npm run smoke
 
       - name: Check package contents
         if: matrix.node == 24
-        run: |
-          npm pack --dry-run 2>&1 | tee pack-output.txt
-          for file in index rules/index fairy/index popeye/index; do
-            for ext in js cjs d.ts; do
-              grep -q "dist/$file.$ext" pack-output.txt || { echo "dist/$file.$ext missing from package"; exit 1; }
-            done
-          done
-          grep -q "README.md" pack-output.txt || { echo "README missing from package"; exit 1; }
+        run: npm run check:package
 
       - name: Upload dist
         uses: actions/upload-artifact@v7
@@ -90,4 +83,4 @@ jobs:
           node-version: 20
 
       - name: Smoke-test every entry point (ESM and CJS)
-        run: node scripts/smoke.mjs
+        run: npm run smoke

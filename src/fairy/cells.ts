@@ -4,7 +4,7 @@ import {
   type FairyWalk
 } from './catalogue.ts';
 import { popeyeLookup } from '../popeye/language.ts';
-import type { BoardCell } from '../types.ts';
+import type { BoardCell } from '../core/types.ts';
 
 const walks = new Map(FAIRY_WALKS.map((walk) => [walk.code, walk]));
 const ORTHODOX: Record<string, string> = {

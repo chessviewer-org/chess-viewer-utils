@@ -341,22 +341,18 @@ hasBothKings(board);                // → true  (exactly one king per side)
 
 ### Theme & preset helpers
 
-Look up board themes, piece sets, and quality presets, with contrast-aware
-helpers for legible coordinates.
+Look up board themes and export quality presets, with contrast-aware helpers for
+legible coordinates.
 
 ```ts
 import {
   getBoardTheme, listThemeIds,
-  getPieceSet, pieceSetsByPopularity,
   getQualityPreset,
   themeContrast, themeCoordinateColor,
 } from 'problemist';
 
 getBoardTheme('ocean');             // → { name: 'Ocean', light: '#c9e4f5', dark: '#4a90a4' }
 listThemeIds();                     // → ['classic', 'brown', 'wood', …]
-
-getPieceSet('cburnett');            // → { id: 'cburnett', name: 'Classic (CBurnett)' }
-pieceSetsByPopularity()[0];         // → { id: 'cburnett', … }  (most popular first)
 
 getQualityPreset(2);                // → { value: 2, label: 'Print 2× (600 DPI)', … }
 
@@ -388,8 +384,6 @@ physicalSize(1200, 300);            // → { inches: 4, mm: 101.6 }
 ```ts
 import {
   BOARD_THEMES,
-  PIECE_SETS,
-  PIECE_SET_POPULARITY,
   QUALITY_PRESETS,
   DEFAULT_LIGHT_SQUARE,
   DEFAULT_DARK_SQUARE,
@@ -400,12 +394,6 @@ import {
 // 20 built-in board color themes
 BOARD_THEMES.classic   // { name: 'Classic', light: '#f0d9b5', dark: '#b58863' }
 BOARD_THEMES.ocean     // { name: 'Ocean', light: '#c9e4f5', dark: '#4a90a4' }
-
-// 23 Lichess-compatible piece sets
-PIECE_SETS[0]  // { id: 'alpha', name: 'Alpha' }
-
-// Popularity-ranked piece set ids (most → least)
-PIECE_SET_POPULARITY[0]  // 'cburnett'
 
 // Print/social quality presets (DPI multipliers)
 QUALITY_PRESETS  // [{value:1, label:'Print 1× (300 DPI)', mode:'print', …}, …]
@@ -422,8 +410,6 @@ EMPTY_FEN     // '8/8/8/8/8/8/8/8 w - - 0 1'
 ```ts
 import {
   hexToRgb, rgbToHex,
-  rgbToHsv, hsvToRgb,
-  hexToHsv, hsvToHex,
   relativeLuminance,
   contrastRatio,
   bestTextColor,
@@ -431,9 +417,6 @@ import {
 
 hexToRgb('#b58863')   // → { r: 181, g: 136, b: 99 }
 rgbToHex(181, 136, 99) // → '#b58863'
-
-const { h, s, v } = hexToHsv('#b58863');
-hsvToHex(h, s, v)     // → '#b58863'
 
 contrastRatio('#000000', '#ffffff')  // → 21
 bestTextColor('#b58863')             // → 'white' | 'black'
@@ -466,57 +449,16 @@ getSquareBounds(0, 0, 50)  // → { x:0, y:0, width:50, height:50, centerX:25, c
 
 ---
 
-### History utilities
+### Colour validation
 
 ```ts
-import {
-  createHistoryEntry,
-  calculateStatus,
-  sortByMostRecent,
-  applyFilters,
-  mergeById,
-  convertToArchivedEntry,
-} from 'problemist';
-
-const entry = createHistoryEntry(
-  'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
-  'manual'
-);
-// → { id: 1234567890, fen: '…', createdAt: …, lastActiveAt: …, source: 'manual', isFavorite: false }
-
-calculateStatus(entry.lastActiveAt)  // → 'green' | 'yellow' | 'red'
-
-// Filter entries
-applyFilters(entries, { fenSearch: 'e4', favoritesOnly: false, source: 'manual' });
-
-// Merge two lists (e.g. cloud + local), primary wins on id collision
-mergeById(cloudEntries, localEntries);
-```
-
----
-
-### Validation utilities
-
-```ts
-import {
-  isValidHexColor,
-  sanitizeHexColor,
-  sanitizeFileName,
-  sanitizeInput,
-  safeJSONParse,
-} from 'problemist';
+import { isValidHexColor, sanitizeHexColor } from 'problemist';
 
 isValidHexColor('#f0d9b5')      // → true
 isValidHexColor('red')          // → false
 
 sanitizeHexColor('bad', '#fff') // → '#fff'
 sanitizeHexColor('#aabbcc')     // → '#aabbcc'
-
-sanitizeFileName('my<board>')   // → 'my-board-'
-sanitizeInput('<script>xss')    // → '&lt;script&gt;xss'
-
-safeJSONParse('{"a":1}', {})   // → { a: 1 }
-safeJSONParse('bad json', {})  // → {}  (fallback, no throw)
 ```
 
 ---
@@ -533,14 +475,14 @@ const correctedJpeg = await changeDPI(originalBlob, 150, 'jpeg');
 
 ---
 
-### LaTeX export
+### LaTeX export (`/latex`)
 
 Turn a position into ready-to-paste markup for the `skak`, `chessboard` or
 `diagram` (chess-problem-diagrams) LaTeX packages. Board orientation and coordinate visibility carry over, and
 `mode: 'document'` wraps the diagram in a file that compiles as-is.
 
 ```ts
-import { generateBoardLatex } from 'problemist';
+import { generateBoardLatex } from 'problemist/latex';
 
 generateBoardLatex({ fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1' });
 // → '\\usepackage{skak}\n\\fenboard{rnbqkbnr/… w KQkq - 0 1}\n\\showboard'
@@ -573,7 +515,7 @@ metadata composers expect. Pick `latexPackage: 'diagram'` for the
 source, award, stipulation and piece count under each board.
 
 ```ts
-import { generateLatexDocument } from 'problemist';
+import { generateLatexDocument } from 'problemist/latex';
 
 generateLatexDocument({
   latexPackage: 'diagram',
@@ -647,10 +589,12 @@ and `$` can never be injected. Invalid input throws
 
 | Import | Contents |
 | --- | --- |
-| `problemist` | Orthodox FEN, boards, SVG diagrams, LaTeX, themes, colour, image and DPI utilities. |
+| `problemist` | Orthodox FEN, board operations, drag and click moves, SVG diagrams, annotations, themes, colour contrast, image size, DPI and export quality presets. |
 | `problemist/rules` | Legal moves, SAN and UCI, making moves, position legality and move animation. |
-| `problemist/fairy` | Fairy cells and walks, Joost de Heer FFEN, fairy-aware FEN and Popeye position parsing. |
-| `problemist/popeye` | Popeye documents, conditions, options and twins, keyword grammar, translation and captions. |
+| `problemist/fairy` | Fairy cells and walks, Joost de Heer FFEN, fairy-aware FEN and position parsing, and board transforms for twins. |
+| `problemist/popeye` | Popeye documents, conditions, options and twins, keyword grammar, translation, captions, problem fields, and solver input and output. |
+| `problemist/pgn` | PGN games with headers, comments, annotations and variations, replayed through the rules engine. |
+| `problemist/latex` | LaTeX for the `skak`, `chessboard` and `diagram` packages, including fairy diagrams. |
 
 Each subpath is a separate bundle entry, so an application loads only what it imports.
 
@@ -705,6 +649,37 @@ translatePopeye(source, 'fr')
 // → 'DebutProbleme\nauteur Ann Composer\npieces Blanc Rc1 Se4 Noir Ra8\nenonce h#2\ncondition Circe\nFinProbleme'
 ```
 
+### Board transforms (`/fairy`)
+
+```ts
+import { mirrorBoard, rotateBoardLeft, shiftBoard, swapColours } from 'problemist/fairy';
+```
+
+Mirrors (left-right, up-down and both diagonals), quarter and half turns, shifts and
+colour swaps keep fairy rotations, neutral pieces and named walks intact, so twins such
+as "mirror", "rotate 90" or "shift a1 b1" can be produced from the diagram itself.
+
+### Popeye solver input and output (`/popeye`)
+
+`buildAnalysisInput` turns a position, its problem commands and solver settings into a
+Popeye input file; `solutionLines` turns Popeye's output into key moves, variations and
+the board after every move; `analysisProblemError` reports the problems Popeye rejects.
+The package does not bundle Popeye itself: run it however your application does.
+
+### PGN (`/pgn`)
+
+```ts
+import { parsePgnGames, pgnContinuation } from 'problemist/pgn';
+
+const [game] = parsePgnGames('[White "Anderssen"]\n1.e4 e5 (1...c5) 2.Nf3 *');
+game.headers.get('White')              // → 'Anderssen'
+game.root.children.map((n) => n.san)   // → ['e4']
+pgnContinuation(game.root)             // → '1. e4 1... e5 (1... c5) 2. Nf3'
+```
+
+Every move is checked by the rules engine; malformed games throw an error that names the
+exact problem, and input size and variation depth are bounded.
+
 ---
 
 ### Inline piece SVGs
@@ -736,12 +711,8 @@ import type {
   ActiveColor,
   SquareRef,
   PiecePlacement,
-  ActiveHistoryEntry,
-  ArchivedHistoryEntry,
-  HistoryFilters,
   BoardTheme,
   QualityPreset,
-  PieceSet,
   CoordinateParams,
   SquareBounds,
   ImageDimensions,

@@ -27,6 +27,16 @@
       "import": "./dist/popeye/index.js",
       "require": "./dist/popeye/index.cjs"
     },
+    "./pgn": {
+      "types": "./dist/pgn/index.d.ts",
+      "import": "./dist/pgn/index.js",
+      "require": "./dist/pgn/index.cjs"
+    },
+    "./latex": {
+      "types": "./dist/latex/index.d.ts",
+      "import": "./dist/latex/index.js",
+      "require": "./dist/latex/index.cjs"
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -41,7 +51,9 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node scripts/test.mjs",
     "test:coverage": "node scripts/test.mjs --coverage",
-    "validate": "npm run typecheck && npm test && npm run build",
+    "smoke": "node scripts/smoke.mjs",
+    "check:package": "node scripts/check-package.mjs",
+    "validate": "npm run typecheck && npm run test:coverage && npm run build && npm run smoke && npm run check:package",
     "prepublishOnly": "npm run validate"
   },
   "keywords": [

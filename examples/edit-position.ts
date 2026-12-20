@@ -2,7 +2,7 @@
  * Parse a full FEN record, edit the board with the pure board helpers, and
  * serialize it back to a canonical FEN string.
  *
- *   npx tsx examples/edit-position.ts
+ *   node examples/edit-position.ts
  */
 import {
   parseFENRecord,
@@ -12,7 +12,7 @@ import {
   materialBalance,
   findKing,
   STARTING_FEN,
-} from '../src/index.js';
+} from '../src/index.ts';
 
 // Parse all six fields of the starting position.
 const record = parseFENRecord(STARTING_FEN);
