@@ -3,7 +3,6 @@ import { describe, test } from 'node:test';
 
 import { STARTING_FEN } from '../../src/core/constants.ts';
 import { fairyDiagramPieces, generatePositionLatex } from '../../src/latex/fairy.ts';
-import { emptyBoard } from '../../src/popeye/document/board.ts';
 
 describe('fairy LaTeX', () => {
   const emptyBoard = () =>
