@@ -29,7 +29,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [18, 20, 22]
+        node: [22, 24, 26]
 
     steps:
       - uses: actions/checkout@v7
@@ -45,47 +45,42 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
-      - name: Tests
-        run: npm test
+      - name: Tests with coverage gates
+        run: npm run test:coverage
 
       - name: Build
         run: npm run build
 
-      - name: Smoke-test ESM exports
-        run: |
-          node --input-type=module <<'EOF'
-          import { generateDiagram, parseFEN, BOARD_THEMES, validateFEN } from './dist/index.js';
-          if (!generateDiagram) throw new Error('generateDiagram not exported');
-          if (!parseFEN) throw new Error('parseFEN not exported');
-          if (!BOARD_THEMES.classic) throw new Error('BOARD_THEMES.classic missing');
-          const svg = generateDiagram({ fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1' });
-          if (!svg.startsWith('<svg')) throw new Error('generateDiagram returned bad output');
-          console.log('ESM smoke test passed');
-          EOF
-
-      - name: Smoke-test CJS exports
-        run: |
-          node --input-type=commonjs <<'EOF'
-          const { generateDiagram, parseFEN, BOARD_THEMES } = require('./dist/index.cjs');
-          if (!generateDiagram) throw new Error('generateDiagram not exported (CJS)');
-          if (!BOARD_THEMES.classic) throw new Error('BOARD_THEMES.classic missing (CJS)');
-          console.log('CJS smoke test passed');
-          EOF
+      - name: Smoke-test every entry point (ESM and CJS)
+        run: npm run smoke
 
       - name: Check package contents
-        if: matrix.node == 22
-        run: |
-          npm pack --dry-run 2>&1 | tee pack-output.txt
-          grep -q "dist/index.js" pack-output.txt   || (echo "ESM bundle missing from package" && exit 1)
-          grep -q "dist/index.cjs" pack-output.txt  || (echo "CJS bundle missing from package" && exit 1)
-          grep -q "dist/index.d.ts" pack-output.txt || (echo "Types missing from package" && exit 1)
-          grep -q "README.md" pack-output.txt        || (echo "README missing from package" && exit 1)
-          echo "Package contents verified"
+        if: matrix.node == 24
+        run: npm run check:package
 
       - name: Upload dist
         uses: actions/upload-artifact@v7
-        if: matrix.node == 22
+        if: matrix.node == 24
         with:
-          name: dist-node22
+          name: dist
           path: dist/
           retention-days: 7
+
+  runtime:
+    name: "Node 20 — built package runs"
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+
+      - name: Smoke-test every entry point (ESM and CJS)
+        run: npm run smoke

@@ -19,7 +19,7 @@ bottom and draws no coordinates, and for `skak`, which cannot draw marks.
 ## A single diagram
 
 ```ts
-import { generateBoardLatex } from "@chessviewer-org/chess-viewer";
+import { generateBoardLatex } from "problemist/latex";
 
 generateBoardLatex({
   fen: "r5k1/1b1p1ppp/p7/1p1Q4/2p1r3/PP4Pq/BBP2b1P/R4R1K w - - 0 20",
@@ -39,7 +39,7 @@ belongs.
 ## A collection
 
 ```ts
-import { generateLatexDocument } from "@chessviewer-org/chess-viewer";
+import { generateLatexDocument } from "problemist/latex";
 
 const tex = generateLatexDocument({
   latexPackage: "diagram",

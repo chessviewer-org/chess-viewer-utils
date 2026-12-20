@@ -13,7 +13,7 @@ export {
   type PieceSymbol,
   type BoardMatrix,
   type ValidationResult,
-} from './fen.js';
+} from './fen/notation.ts';
 
 export {
   parseFENRecord,
@@ -23,7 +23,7 @@ export {
   normalizeFEN,
   type FENRecord,
   type ActiveColor,
-} from './fen-record.js';
+} from './fen/record.ts';
 
 export {
   cloneBoard,
@@ -39,9 +39,9 @@ export {
   hasBothKings,
   type SquareRef,
   type PiecePlacement,
-} from './board.js';
+} from './board/operations.ts';
 
-export { generateDiagram, type DiagramOptions } from './svg.js';
+export { generateDiagram, type DiagramOptions } from './diagram/svg.ts';
 
 export {
   isSquarePattern,
@@ -60,7 +60,7 @@ export {
   BOARD_OUTLINE_RATIO,
   type SquarePattern,
   type HatchSegment,
-} from './pattern.js';
+} from './diagram/pattern.ts';
 
 export {
   renderHighlightsSVG,
@@ -73,7 +73,50 @@ export {
   type Arrow,
   type CheckIndicator,
   type BoardAnnotations,
-} from './annotations.js';
+} from './diagram/annotations.ts';
+
+export { PIECES, getPieceSVG } from './diagram/pieces.ts';
+
+export {
+  hexToRgb,
+  rgbToHex,
+  relativeLuminance,
+  contrastRatio,
+  bestTextColor,
+} from './diagram/colors.ts';
+
+export {
+  isValidHexColor,
+  sanitizeHexColor,
+} from './core/validation.ts';
+
+export {
+  DEFAULT_LIGHT_SQUARE,
+  DEFAULT_DARK_SQUARE,
+  STARTING_FEN,
+  EMPTY_FEN,
+  BOARD_THEMES,
+  type BoardTheme,
+} from './core/constants.ts';
+
+export {
+  getCoordinateParams,
+  getSquareBounds,
+  isLightSquare,
+  getDisplayCoordinates,
+  squareToIndices,
+  indicesToSquare,
+  type CoordinateParams,
+  type SquareBounds,
+} from './core/coordinates.ts';
+
+export { changeDPI } from './image/dpi.ts';
+
+export {
+  QUALITY_PRESETS,
+  getQualityPreset,
+  type QualityPreset,
+} from './image/presets.ts';
 
 export {
   pointToSquare,
@@ -86,134 +129,17 @@ export {
   type HitTestOptions,
   type DragMoveResult,
   type ClickResolution,
-} from './interaction.js';
-
-export {
-  createBoard,
-  type BoardApi,
-  type BoardConfig,
-  type BoardClassNames,
-  type BoardOrientation,
-  type BoardSquareRef,
-} from './board-dom.js';
-
-export {
-  generateBoardLatex,
-  generateLatexDocument,
-  escapeLatex,
-  pieceCounts,
-  isLatexPackage,
-  isLatexBoardSize,
-  isLatexCaptionStyle,
-  LATEX_CAPTION_STYLES,
-  LATEX_PACKAGES,
-  LATEX_PACKAGE_META,
-  LATEX_BOARD_SIZES,
-  LATEX_BOARD_SIZE_PT,
-  LATEX_DIAGRAM_SIZE_PT,
-  LATEX_DOCUMENT_CLASSES,
-  LATEX_PAPER_SIZES,
-  LATEX_FONT_SIZES,
-  LATEX_COLUMN_RANGE,
-  LATEX_MARGIN_RANGE_MM,
-  LATEX_MAX_POSITIONS,
-  type LatexBoardSize,
-  type LatexCaptionStyle,
-  type LatexPackage,
-  type LatexOutputMode,
-  type LatexPackageMeta,
-  type LatexPosition,
-  type LatexExportConfig,
-  type LatexLayoutOptions,
-  type LatexDocumentConfig,
-  type LatexDocumentClass,
-  type LatexPaperSize,
-  type LatexFontSize,
-} from './latex.js';
-
-export { PIECES, getPieceSVG } from './pieces.js';
-
-export {
-  hexToRgb,
-  rgbToHex,
-  rgbToHsv,
-  hsvToRgb,
-  hexToHsv,
-  hsvToHex,
-  relativeLuminance,
-  contrastRatio,
-  bestTextColor,
-} from './colors.js';
-
-export {
-  safeJSONParse,
-  sanitizeFileName,
-  isValidHexColor,
-  sanitizeHexColor,
-  sanitizeInput,
-  isRecord,
-} from './validation.js';
-
-export {
-  DEFAULT_LIGHT_SQUARE,
-  DEFAULT_DARK_SQUARE,
-  STARTING_FEN,
-  EMPTY_FEN,
-  PIECE_SETS,
-  PIECE_SET_POPULARITY,
-  BOARD_THEMES,
-  QUALITY_PRESETS,
-  PIECE_MAP,
-  type PieceSet,
-  type BoardTheme,
-  type QualityPreset,
-} from './constants.js';
-
-export {
-  calculateStatus,
-  createHistoryEntry,
-  touchEntry,
-  sortByMostRecent,
-  sortArchivedByArchiveDate,
-  mergeById,
-  applyFilters,
-  partitionByArchiveStatus,
-  convertToArchivedEntry,
-  type HistorySource,
-  type ArchiveSource,
-  type FreshnessStatus,
-  type BaseHistoryEntry,
-  type ActiveHistoryEntry,
-  type ArchivedHistoryEntry,
-  type HistoryFilters,
-  type PartitionResult,
-} from './history.js';
-
-export {
-  getCoordinateParams,
-  getSquareBounds,
-  isLightSquare,
-  getDisplayCoordinates,
-  squareToIndices,
-  indicesToSquare,
-  type CoordinateParams,
-  type SquareBounds,
-} from './coordinates.js';
-
-export { changeDPI } from './dpi.js';
+} from './board/interaction.ts';
 
 export {
   getBoardTheme,
   listThemeIds,
-  getPieceSet,
-  pieceSetsByPopularity,
-  getQualityPreset,
   themeContrast,
   themeCoordinateColor,
-} from './themes.js';
+} from './diagram/themes.ts';
 
 export {
   readImageDimensions,
   physicalSize,
   type ImageDimensions,
-} from './image.js';
+} from './image/dimensions.ts';

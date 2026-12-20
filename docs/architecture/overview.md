@@ -12,40 +12,49 @@
 4. **Typed public surface.** Every export carries explicit types; consumers get
    full IntelliSense with no `@types/*` package.
 
+## Scope
+
+`problemist` covers what a chess problem composer, editor or solver front end needs:
+positions in orthodox and fairy notation, the rules that decide which moves exist,
+Popeye problem documents and solver input and output, PGN, and publication as SVG,
+images and LaTeX. Application concerns stay in the application: storage and history,
+DOM widgets, asset catalogues such as piece image sets, and generic JSON or file-name
+helpers.
+
 ## Module map
 
-| Module | Responsibility |
-| ------ | -------------- |
-| `fen.ts` | Parse/validate FEN board placement; matrix ↔ FEN. |
-| `fen-record.ts` | Parse/serialize the full six-field FEN record. |
-| `board.ts` | Pure board manipulation (move, flip, material, king lookup). |
-| `svg.ts` | Render a self-contained SVG diagram. |
-| `pieces.ts` | Inline CBurnett-style piece SVGs. |
-| `colors.ts` | hex/RGB/HSV conversion and WCAG contrast math. |
-| `constants.ts` | Board themes, piece sets, quality presets, FEN constants. |
-| `themes.ts` | Theme/piece-set/preset lookups and contrast helpers. |
-| `coordinates.ts` | Square ↔ index math and label geometry. |
-| `history.ts` | History entry types and pure list utilities. |
-| `image.ts` | Read PNG/JPEG dimensions; compute physical print sizes. |
-| `dpi.ts` | Rewrite PNG `pHYs` / JPEG JFIF DPI metadata. |
-| `annotations.ts` | Highlight, arrow and check-indicator types, validation and SVG overlays. |
-| `pattern.ts` | Hatched dark-square geometry, piece halo and board outline shared by every renderer. |
-| `interaction.ts` | Framework-free click, drag and palette-drop logic for board editors. |
-| `board-dom.ts` | `createBoard`, a dependency-free DOM board built on `interaction.ts`. |
-| `latex-core.ts` | LaTeX package metadata, FEN gate, text escaping and per-package board markup. |
-| `latex-document.ts` | Multi-position documents: preamble, layout, captions and solutions. |
-| `latex.ts` | Public LaTeX entry points (`generateBoardLatex`, `generateLatexDocument`). |
-| `validation.ts` | Input sanitization helpers. |
-| `index.ts` | Single public entry point — re-exports everything. |
+| Folder | Responsibility | Entry |
+| ------ | -------------- | ----- |
+| `core/` | FEN constants and board themes, square coordinates, the `BoardCell` model, hex colour validation and memoisation. | root |
+| `fen/` | Orthodox FEN placement parsing and validation, and the six-field FEN record. | root |
+| `board/` | Pure board operations and framework-free click, drag and palette-drop logic. | root |
+| `diagram/` | Self-contained SVG diagrams, annotations, hatched squares and halos, inline pieces, themes and contrast. | root |
+| `image/` | PNG and JPEG dimensions, physical print size, DPI metadata and export quality presets. | root |
+| `fairy/` | Fairy walk catalogue, named cells, Joost de Heer FFEN, fairy-aware positions and board transforms. | `/fairy` |
+| `rules/` | Legal moves for orthodox and fairy walks, SAN, UCI, legality and move animation. | `/rules` |
+| `popeye/` | Popeye documents, vocabulary, grammar, translation, captions, problem fields and solver input and output. | `/popeye` |
+| `pgn/` | PGN games replayed through the rules engine. | `/pgn` |
+| `latex/` | LaTeX for `skak`, `chessboard` and `diagram`, documents, and fairy diagrams with stand-in glyphs. | `/latex` |
+
+Each entry's `index.ts` is the only file that defines its public surface.
 
 ## Build pipeline
 
-- **Bundler:** `tsup` emits ESM (`dist/index.js`) and CJS (`dist/index.cjs`)
-  plus declaration files (`dist/index.d.ts` / `.d.cts`).
-- **Entry:** `src/index.ts` is the only entry; everything is re-exported there.
+- **Bundler:** `tsup` emits ESM and CJS for six entries with shared chunks; `tsc`
+  emits the declaration files.
+- **Entries:** `problemist` plus the subpaths `/rules`, `/fairy`, `/popeye`, `/pgn`
+  and `/latex`, so applications load only the domains they use.
 - **Package exports:** the `exports` map in `package.json` resolves `types`,
   `import`, and `require` conditions.
-- **Tests:** the Node.js native test runner executes every `src/*.test.ts` file.
+- **Sources:** relative imports use `.ts` specifiers; `tsc` rewrites them to `.js`
+  (`rewriteRelativeImportExtensions`), so Node.js runs the sources directly.
+- **Tests:** `scripts/test.mjs` runs every `tests/**/*.test.ts` file with the Node.js
+  test runner and its native TypeScript support, in UTC and en-US, and enforces
+  line, branch and function coverage gates with `--coverage`. Move generation is
+  verified against published perft counts.
+- **Package checks:** `npm run smoke` imports every subpath of the `exports` map as
+  ESM and CJS and exercises it; `npm run check:package` verifies that every export
+  target is in the packed tarball. CI runs both, and runs the built package on Node 20.
 - **Release:** `semantic-release` computes the version from Conventional
   Commits, updates the changelog, publishes to npm over OIDC, and cuts a GitHub
   Release.

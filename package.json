@@ -1,7 +1,7 @@
 {
-  "name": "@chessviewer-org/chess-viewer",
-  "version": "1.7.0",
-  "description": "Chess diagram toolkit — parse & edit FEN positions, manipulate boards, render SVG diagrams, export LaTeX, board themes, color, image & DPI utilities. Works in Node.js and browsers.",
+  "name": "problemist",
+  "version": "0.1.0",
+  "description": "Chess problem toolkit: orthodox and fairy FEN, Popeye problem documents and translation, perft-verified legal move generation, SVG diagrams and LaTeX export. No dependencies; runs in Node.js and browsers.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -11,7 +11,33 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
-    }
+    },
+    "./rules": {
+      "types": "./dist/rules/index.d.ts",
+      "import": "./dist/rules/index.js",
+      "require": "./dist/rules/index.cjs"
+    },
+    "./fairy": {
+      "types": "./dist/fairy/index.d.ts",
+      "import": "./dist/fairy/index.js",
+      "require": "./dist/fairy/index.cjs"
+    },
+    "./popeye": {
+      "types": "./dist/popeye/index.d.ts",
+      "import": "./dist/popeye/index.js",
+      "require": "./dist/popeye/index.cjs"
+    },
+    "./pgn": {
+      "types": "./dist/pgn/index.d.ts",
+      "import": "./dist/pgn/index.js",
+      "require": "./dist/pgn/index.cjs"
+    },
+    "./latex": {
+      "types": "./dist/latex/index.d.ts",
+      "import": "./dist/latex/index.js",
+      "require": "./dist/latex/index.cjs"
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
@@ -20,11 +46,15 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsup src/index.ts --format esm,cjs --out-dir dist && tsc --emitDeclarationOnly --declaration --declarationMap --outDir dist",
-    "dev": "tsup src/index.ts --format esm,cjs --out-dir dist --watch",
-    "typecheck": "tsc --noEmit",
-    "test": "npx tsx --test src/*.test.ts",
-    "prepublishOnly": "npm run build && npm test"
+    "build": "tsup && tsc -p tsconfig.json --emitDeclarationOnly",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node scripts/test.mjs",
+    "test:coverage": "node scripts/test.mjs --coverage",
+    "smoke": "node scripts/smoke.mjs",
+    "check:package": "node scripts/check-package.mjs",
+    "validate": "npm run typecheck && npm run test:coverage && npm run build && npm run smoke && npm run check:package",
+    "prepublishOnly": "npm run validate"
   },
   "keywords": [
     "chess",
@@ -42,26 +72,28 @@
     "chess-position",
     "chess-utils",
     "board-themes",
-    "lichess",
     "dpi",
     "latex",
     "skak",
-    "chessviewer",
-    "typescript"
+    "typescript",
+    "popeye",
+    "fairy-chess",
+    "problem-chess",
+    "move-generation",
+    "legal-moves",
+    "chess-problem",
+    "chess-composition",
+    "problemist"
   ],
-  "author": "ChessViewer <contact@chessvision.org> (https://chessvision.org)",
+  "author": "Problemist contributors",
   "license": "AGPL-3.0",
-  "funding": {
-    "type": "github",
-    "url": "https://github.com/chessviewer-org/.github#support-the-project"
-  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/chessviewer-org/chess-viewer-utils.git"
+    "url": "https://github.com/chessviewer-org/problemist.git"
   },
-  "homepage": "https://github.com/chessviewer-org/chess-viewer-utils#readme",
+  "homepage": "https://github.com/chessviewer-org/problemist#readme",
   "bugs": {
-    "url": "https://github.com/chessviewer-org/chess-viewer-utils/issues"
+    "url": "https://github.com/chessviewer-org/problemist/issues"
   },
   "devDependencies": {
     "@semantic-release/changelog": "^7.0.0",
@@ -76,7 +108,7 @@
     "typescript": "~7.0.2"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "sideEffects": false,
   "publishConfig": {
