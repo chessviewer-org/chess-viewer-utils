@@ -16,7 +16,7 @@ function check(label, { root, rules, fairy, popeye }) {
   console.log(`${label} smoke test passed`);
 }
 
-const NAME = '@chessviewer-org/chess-viewer';
+const NAME = 'problemist';
 check('ESM', {
   root: await import(NAME),
   rules: await import(`${NAME}/rules`),

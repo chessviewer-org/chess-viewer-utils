@@ -39,7 +39,7 @@ jobs:
           set -euo pipefail
 
           version="${NAME:-$TAG}"
-          pkg="@chessviewer-org/chess-viewer"
+          pkg="problemist"
 
           # Trim the release notes to a readable highlight reel.
           notes="$(printf '%s' "$BODY" \

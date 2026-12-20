@@ -1,6 +1,6 @@
 # Publishing Guide
 
-This document describes how releases of `@chessviewer-org/chess-viewer` are
+This document describes how releases of `problemist` are
 produced and published to the npm registry.
 
 ## Automated publishing (recommended)
@@ -12,14 +12,14 @@ Actions OIDC, and packages are published with provenance attestation.
 
 ### 1. Configure the Trusted Publisher on npm (one-time)
 
-On [npmjs.com](https://www.npmjs.com/package/@chessviewer-org/chess-viewer/access),
+On [npmjs.com](https://www.npmjs.com/package/problemist/access),
 open the package and go to **Settings → Trusted Publisher → Add publisher**:
 
 | Field                | Value                  |
 | -------------------- | ---------------------- |
 | Publisher            | `GitHub Actions`       |
 | Organization or user | `chessviewer-org`      |
-| Repository           | `chess-viewer-utils`   |
+| Repository           | `problemist`           |
 | Workflow filename    | `release.yml`          |
 | Environment name     | *(leave empty)*        |
 | Allowed actions      | `publish` (and optionally `stage publish`) |
@@ -50,6 +50,25 @@ The workflow then automatically:
 
 ---
 
+## First release
+
+npm only accepts a Trusted Publisher for a package that already exists, and
+semantic-release starts at 1.0.0 when the repository has no version tag. The
+first version is therefore published by hand from `main`:
+
+```bash
+npm login
+npm run validate
+npm publish --provenance=false
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+Then configure the Trusted Publisher as described above. Later releases go
+through the Release workflow and continue from `v0.1.0`.
+
+---
+
 ## Manual publishing (fallback)
 
 Manual publishing should only be used if the automated workflow is unavailable.
@@ -61,23 +80,13 @@ npm login
 npm whoami   # verify you are logged in
 ```
 
-### 2. Verify the npm organization
-
-Scoped packages require the `chessviewer-org` organization to exist and for
-your account to have publish access to it. It can be created at
-[npmjs.com/org/create](https://www.npmjs.com/org/create) if it does not already
-exist.
-
-### 3. Publish
+### 2. Publish
 
 ```bash
 npm run build     # refresh dist/
 npm test          # all tests must pass
-npm publish --access public
+npm publish
 ```
-
-Scoped packages are private by default, so `--access public` is required for a
-public release.
 
 > **Note:** The repository's `.npmrc` enables `provenance=true`, which only
 > works in a CI/OIDC context. For a local manual publish you may need to pass
@@ -88,14 +97,14 @@ public release.
 ## Versioning (Conventional Commits)
 
 ```bash
-# Patch (1.0.0 -> 1.0.1)
+# Patch (0.1.0 -> 0.1.1)
 git commit -m "fix: correct SVG coordinate rendering for flipped boards"
 git commit -m "perf: cache piece SVG string parsing"
 
-# Minor (1.0.0 -> 1.1.0)
+# Minor (0.1.0 -> 0.2.0)
 git commit -m "feat: add highlightSquares option to generateDiagram"
 
-# Major (1.0.0 -> 2.0.0)
+# Major (0.x -> 1.0.0)
 git commit -m "feat!: rename generateDiagram to renderDiagram
 
 BREAKING CHANGE: generateDiagram is now renderDiagram"
@@ -107,30 +116,30 @@ BREAKING CHANGE: generateDiagram is now renderDiagram"
 
 ```bash
 # Latest published version
-npm view @chessviewer-org/chess-viewer version
+npm view problemist version
 
 # All published versions
-npm view @chessviewer-org/chess-viewer versions --json
+npm view problemist versions --json
 
 # Locally installed version
-npm list @chessviewer-org/chess-viewer
+npm list problemist
 
 # Latest stable
-npm install @chessviewer-org/chess-viewer
+npm install problemist
 
 # A specific version
-npm install @chessviewer-org/chess-viewer@1.0.0
+npm install problemist@0.1.0
 
-# Latest minor within a major (always the newest 1.x)
-npm install @chessviewer-org/chess-viewer@^1.0.0
+# Compatible updates (newest 0.1.x before 1.0)
+npm install problemist@^0.1.0
 
-# Latest patch within a minor (stay on 1.2.x)
-npm install @chessviewer-org/chess-viewer@~1.2.0
+# Patches only
+npm install problemist@~0.1.0
 
 # Upgrade
-npm update @chessviewer-org/chess-viewer
+npm update problemist
 # or
-npm install @chessviewer-org/chess-viewer@latest
+npm install problemist@latest
 ```
 
 ---

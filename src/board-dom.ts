@@ -55,7 +55,7 @@ export interface BoardConfig {
    * @default '/piece/{style}/{piece}.svg'
    */
   pieceTheme?: string;
-  /** CSS class overrides. Defaults match the chess-viewer app stylesheet. */
+  /** CSS class overrides. Defaults match the reference stylesheet. */
   className?: Partial<BoardClassNames>;
 }
 

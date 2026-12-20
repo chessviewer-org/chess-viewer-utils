@@ -1,4 +1,4 @@
-# Contributing to @chessviewer-org/chess-viewer
+# Contributing to problemist
 
 Thanks for contributing! This is an npm utility package — all contributions should keep the library **zero-dependency**, **Node.js + browser compatible**, and **fully typed**.
 
@@ -25,8 +25,8 @@ A contribution is **out of scope** if it:
 ## Setup
 
 ```bash
-git clone https://github.com/chessviewer-org/chess-viewer-utils.git
-cd chess-viewer-utils
+git clone https://github.com/chessviewer-org/problemist.git
+cd problemist
 npm install
 npm test        # every test passes
 npm run build   # dist/ should build clean

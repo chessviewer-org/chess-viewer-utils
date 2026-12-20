@@ -1,7 +1,7 @@
 {
-  "name": "@chessviewer-org/chess-viewer",
-  "version": "1.7.0",
-  "description": "Chess diagram toolkit: FEN and fairy FEN, Popeye problem documents and translation, legal move generation, board editing, SVG diagrams, LaTeX export, themes, colour, image and DPI utilities. Works in Node.js and browsers.",
+  "name": "problemist",
+  "version": "0.1.0",
+  "description": "Chess problem toolkit: orthodox and fairy FEN, Popeye problem documents and translation, perft-verified legal move generation, SVG diagrams and LaTeX export. No dependencies; runs in Node.js and browsers.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -60,31 +60,28 @@
     "chess-position",
     "chess-utils",
     "board-themes",
-    "lichess",
     "dpi",
     "latex",
     "skak",
-    "chessviewer",
     "typescript",
     "popeye",
     "fairy-chess",
     "problem-chess",
     "move-generation",
-    "legal-moves"
+    "legal-moves",
+    "chess-problem",
+    "chess-composition",
+    "problemist"
   ],
-  "author": "ChessViewer <contact@chessvision.org> (https://chessvision.org)",
+  "author": "Problemist contributors",
   "license": "AGPL-3.0",
-  "funding": {
-    "type": "github",
-    "url": "https://github.com/chessviewer-org/.github#support-the-project"
-  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/chessviewer-org/chess-viewer-utils.git"
+    "url": "https://github.com/chessviewer-org/problemist.git"
   },
-  "homepage": "https://github.com/chessviewer-org/chess-viewer-utils#readme",
+  "homepage": "https://github.com/chessviewer-org/problemist#readme",
   "bugs": {
-    "url": "https://github.com/chessviewer-org/chess-viewer-utils/issues"
+    "url": "https://github.com/chessviewer-org/problemist/issues"
   },
   "devDependencies": {
     "@semantic-release/changelog": "^7.0.0",

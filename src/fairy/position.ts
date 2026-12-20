@@ -25,7 +25,7 @@ import { baseCells, boardToFEN } from './board-cells.ts';
 import { parseNamedCell } from './cells.ts';
 
 // FFEN adds at most three prefix characters to each of the 64 pieces.
-// The orthodox FEN limit remains owned by the chess-viewer library.
+// The orthodox FEN limit remains owned by the orthodox FEN module.
 export const MAX_FFEN_LENGTH = MAX_FEN_LENGTH + 64 * 3;
 export const MAX_POSITION_LENGTH = MAX_COMPOSITION_LENGTH;
 

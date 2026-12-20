@@ -46,7 +46,7 @@
 
 - **Bundler:** `tsup` emits ESM and CJS for four entries (`index`, `rules/index`,
   `fairy/index`, `popeye/index`) with shared chunks; `tsc` emits the declaration files.
-- **Entries:** `@chessviewer-org/chess-viewer` plus the subpaths `/rules`, `/fairy`
+- **Entries:** `problemist` plus the subpaths `/rules`, `/fairy`
   and `/popeye`, so applications load only the domains they use.
 - **Package exports:** the `exports` map in `package.json` resolves `types`,
   `import`, and `require` conditions.

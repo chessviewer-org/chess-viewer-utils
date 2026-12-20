@@ -17,11 +17,9 @@
 ## Checklist
 
 - [ ] PR title follows Conventional Commits: `type(scope): subject`
-- [ ] `npm test` passes locally (72 tests green)
-- [ ] `npm run typecheck` passes (no TypeScript errors)
-- [ ] `npm run build` produces a clean `dist/`
+- [ ] `npm run validate` passes (types, tests with coverage gates, build and smoke test)
 - [ ] New public exports are documented in README.md
-- [ ] New behavior has at least one test in `src/index.test.ts`
+- [ ] New behavior has at least one test under `tests/`
 - [ ] No `any`, `@ts-ignore`, or non-null `!` assertions added
 - [ ] Breaking changes are marked with `!` in the PR title and described below
 

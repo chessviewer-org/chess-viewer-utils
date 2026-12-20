@@ -1,13 +1,13 @@
-# @chessviewer-org/chess-viewer
+# problemist
 
-Chess diagram generator and chess-problem toolkit. Parse and edit FEN and fairy FEN, read and translate Popeye problems, generate legal moves for orthodox and fairy pieces, render SVG board diagrams and export LaTeX — in Node.js or the browser with **no dependencies and no DOM required**.
+A toolkit for chess problem composers and the tools built for them. Parse and edit orthodox and fairy FEN, read, write and translate Popeye problems, generate perft-verified legal moves for orthodox and fairy pieces, render SVG diagrams and export LaTeX — in Node.js or the browser with **no dependencies and no DOM required**.
 
-[![npm version](https://img.shields.io/npm/v/@chessviewer-org/chess-viewer)](https://www.npmjs.com/package/@chessviewer-org/chess-viewer)
-[![npm downloads](https://img.shields.io/npm/dm/@chessviewer-org/chess-viewer)](https://www.npmjs.com/package/@chessviewer-org/chess-viewer)
-[![bundle size](https://img.shields.io/bundlephobia/minzip/@chessviewer-org/chess-viewer)](https://bundlephobia.com/package/@chessviewer-org/chess-viewer)
-[![CI](https://github.com/chessviewer-org/chess-viewer-utils/actions/workflows/ci.yml/badge.svg)](https://github.com/chessviewer-org/chess-viewer-utils/actions/workflows/ci.yml)
-[![types](https://img.shields.io/npm/types/@chessviewer-org/chess-viewer)](https://www.npmjs.com/package/@chessviewer-org/chess-viewer)
-[![license](https://img.shields.io/npm/l/@chessviewer-org/chess-viewer)](LICENSE)
+[![npm version](https://img.shields.io/npm/v/problemist)](https://www.npmjs.com/package/problemist)
+[![npm downloads](https://img.shields.io/npm/dm/problemist)](https://www.npmjs.com/package/problemist)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/problemist)](https://bundlephobia.com/package/problemist)
+[![CI](https://github.com/chessviewer-org/problemist/actions/workflows/ci.yml/badge.svg)](https://github.com/chessviewer-org/problemist/actions/workflows/ci.yml)
+[![types](https://img.shields.io/npm/types/problemist)](https://www.npmjs.com/package/problemist)
+[![license](https://img.shields.io/npm/l/problemist)](LICENSE)
 
 - **Zero dependencies** — nothing pulled into your tree.
 - **Universal** — runs in Node.js and the browser, no DOM, no canvas, no network.
@@ -20,11 +20,11 @@ Chess diagram generator and chess-problem toolkit. Parse and edit FEN and fairy 
 ## Install
 
 ```bash
-npm install @chessviewer-org/chess-viewer
+npm install problemist
 # or
-pnpm add @chessviewer-org/chess-viewer
+pnpm add problemist
 # or
-yarn add @chessviewer-org/chess-viewer
+yarn add problemist
 ```
 
 **Requirements:** Node.js ≥ 20, or any modern browser. TypeScript ≥ 5.0 for the bundled types.
@@ -34,7 +34,7 @@ yarn add @chessviewer-org/chess-viewer
 ## Quick start
 
 ```ts
-import { generateDiagram, parseFEN, validateFEN } from '@chessviewer-org/chess-viewer';
+import { generateDiagram, parseFEN, validateFEN } from 'problemist';
 
 // Generate a self-contained SVG diagram
 const svg = generateDiagram({
@@ -58,54 +58,50 @@ document.getElementById('board').innerHTML = svg;
 The diagram below is real SVG produced by `generateDiagram` — no images, no canvas:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/chessviewer-org/chess-viewer-utils/main/assets/preview.svg" width="360" alt="Chess diagram rendered by chess-viewer (Italian Game, Wood theme)">
+  <img src="https://raw.githubusercontent.com/chessviewer-org/problemist/main/assets/preview.svg" width="360" alt="Chess diagram rendered by problemist (Italian Game, Wood theme)">
 </p>
 
 ---
 
 ## Versioning
 
-This package follows [Semantic Versioning](https://semver.org/):
-- **Patch** (`1.0.x`) — bug fixes, no API changes
-- **Minor** (`1.x.0`) — new exports added, fully backward-compatible
-- **Major** (`x.0.0`) — breaking API changes
+This package follows [Semantic Versioning](https://semver.org/). Before 1.0 the
+API may still change between minor versions; every change is listed in the
+changelog.
 
 ### Install a specific version
 
 ```bash
 # Latest stable
-npm install @chessviewer-org/chess-viewer
+npm install problemist
 
 # Specific version
-npm install @chessviewer-org/chess-viewer@1.0.0
+npm install problemist@0.1.0
 
-# Latest minor of a major (e.g. 1.x)
-npm install @chessviewer-org/chess-viewer@^1.0.0
-
-# Exact patch
-npm install @chessviewer-org/chess-viewer@~1.0.0
+# Patches only
+npm install problemist@~0.1.0
 ```
 
 ### Check what version you have
 
 ```bash
-npm list @chessviewer-org/chess-viewer
+npm list problemist
 ```
 
 ### Check the latest version on npm
 
 ```bash
-npm view @chessviewer-org/chess-viewer version
+npm view problemist version
 # or all published versions:
-npm view @chessviewer-org/chess-viewer versions --json
+npm view problemist versions --json
 ```
 
 ### Upgrade to latest
 
 ```bash
-npm update @chessviewer-org/chess-viewer
+npm update problemist
 # or force latest:
-npm install @chessviewer-org/chess-viewer@latest
+npm install problemist@latest
 ```
 
 See [CHANGELOG.md](CHANGELOG.md) for what changed in each release.
@@ -119,7 +115,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what changed in each release.
 Generates a self-contained SVG chess diagram. No DOM, no network requests.
 
 ```ts
-import { generateDiagram } from '@chessviewer-org/chess-viewer';
+import { generateDiagram } from 'problemist';
 
 const svg = generateDiagram({
   fen: 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1',
@@ -151,7 +147,7 @@ crossed by lines in the dark colour, so the `print` theme (white and black)
 gives the classic book look and any other theme stays recognisable.
 
 ```ts
-import { BOARD_THEMES, generateDiagram } from '@chessviewer-org/chess-viewer';
+import { BOARD_THEMES, generateDiagram } from 'problemist';
 
 const { light, dark } = BOARD_THEMES.print;
 generateDiagram({ fen, lightSquare: light, darkSquare: dark, squarePattern: 'hatched' });
@@ -182,7 +178,7 @@ import {
   renderArrowsSVG,
   renderCheckIndicatorSVG,
   sanitizeAnnotations,
-} from '@chessviewer-org/chess-viewer';
+} from 'problemist';
 
 // bad squares, colors, or degenerate arrows are dropped, not thrown
 const clean = sanitizeAnnotations({
@@ -212,7 +208,7 @@ import {
   pointToSquare, squareToPoint,
   applyDragMove, applyDragRemove, applyPaletteDrop,
   resolveClick,
-} from '@chessviewer-org/chess-viewer';
+} from 'problemist';
 
 const board = parseFEN(STARTING_FEN);
 
@@ -252,7 +248,7 @@ import {
   pieceToName,
   describeBoardPosition,
   FENParseError,
-} from '@chessviewer-org/chess-viewer';
+} from 'problemist';
 
 // Parse FEN → 8×8 matrix
 const board = parseFEN('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1');
@@ -298,7 +294,7 @@ import {
   toggleActiveColor,
   fenPlacementField,
   normalizeFEN,
-} from '@chessviewer-org/chess-viewer';
+} from 'problemist';
 
 const record = parseFENRecord('rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 5 12');
 // → { board, activeColor: 'b', castling: 'KQkq', enPassant: 'e3', halfmove: 5, fullmove: 12 }
@@ -325,7 +321,7 @@ import {
   getPieceAt, setPieceAt, removePieceAt, movePiece,
   flipBoard, listPieces, countPieces,
   materialBalance, findKing, hasBothKings,
-} from '@chessviewer-org/chess-viewer';
+} from 'problemist';
 
 const board = parseFEN('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR');
 
@@ -354,7 +350,7 @@ import {
   getPieceSet, pieceSetsByPopularity,
   getQualityPreset,
   themeContrast, themeCoordinateColor,
-} from '@chessviewer-org/chess-viewer';
+} from 'problemist';
 
 getBoardTheme('ocean');             // → { name: 'Ocean', light: '#c9e4f5', dark: '#4a90a4' }
 listThemeIds();                     // → ['classic', 'brown', 'wood', …]
@@ -377,7 +373,7 @@ Read raster dimensions straight from PNG/JPEG headers (no decoding, no DOM) and
 compute physical print sizes — pairs naturally with `changeDPI`.
 
 ```ts
-import { readImageDimensions, physicalSize } from '@chessviewer-org/chess-viewer';
+import { readImageDimensions, physicalSize } from 'problemist';
 
 const bytes = new Uint8Array(await blob.arrayBuffer());
 readImageDimensions(bytes);         // → { width: 1200, height: 1200 } | null
@@ -399,7 +395,7 @@ import {
   DEFAULT_DARK_SQUARE,
   STARTING_FEN,
   EMPTY_FEN,
-} from '@chessviewer-org/chess-viewer';
+} from 'problemist';
 
 // 20 built-in board color themes
 BOARD_THEMES.classic   // { name: 'Classic', light: '#f0d9b5', dark: '#b58863' }
@@ -431,7 +427,7 @@ import {
   relativeLuminance,
   contrastRatio,
   bestTextColor,
-} from '@chessviewer-org/chess-viewer';
+} from 'problemist';
 
 hexToRgb('#b58863')   // → { r: 181, g: 136, b: 99 }
 rgbToHex(181, 136, 99) // → '#b58863'
@@ -454,7 +450,7 @@ import {
   getSquareBounds,
   isLightSquare,
   getCoordinateParams,
-} from '@chessviewer-org/chess-viewer';
+} from 'problemist';
 
 squareToIndices('e4')    // → [4, 4]  (row 0 = rank 8)
 indicesToSquare(4, 4)    // → 'e4'
@@ -480,7 +476,7 @@ import {
   applyFilters,
   mergeById,
   convertToArchivedEntry,
-} from '@chessviewer-org/chess-viewer';
+} from 'problemist';
 
 const entry = createHistoryEntry(
   'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
@@ -508,7 +504,7 @@ import {
   sanitizeFileName,
   sanitizeInput,
   safeJSONParse,
-} from '@chessviewer-org/chess-viewer';
+} from 'problemist';
 
 isValidHexColor('#f0d9b5')      // → true
 isValidHexColor('red')          // → false
@@ -528,7 +524,7 @@ safeJSONParse('bad json', {})  // → {}  (fallback, no throw)
 ### DPI encoding
 
 ```ts
-import { changeDPI } from '@chessviewer-org/chess-viewer';
+import { changeDPI } from 'problemist';
 
 // Rewrite DPI metadata in a PNG or JPEG blob
 const correctedBlob = await changeDPI(originalBlob, 300, 'png');
@@ -544,7 +540,7 @@ Turn a position into ready-to-paste markup for the `skak`, `chessboard` or
 `mode: 'document'` wraps the diagram in a file that compiles as-is.
 
 ```ts
-import { generateBoardLatex } from '@chessviewer-org/chess-viewer';
+import { generateBoardLatex } from 'problemist';
 
 generateBoardLatex({ fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1' });
 // → '\\usepackage{skak}\n\\fenboard{rnbqkbnr/… w KQkq - 0 1}\n\\showboard'
@@ -577,7 +573,7 @@ metadata composers expect. Pick `latexPackage: 'diagram'` for the
 source, award, stipulation and piece count under each board.
 
 ```ts
-import { generateLatexDocument } from '@chessviewer-org/chess-viewer';
+import { generateLatexDocument } from 'problemist';
 
 generateLatexDocument({
   latexPackage: 'diagram',
@@ -651,18 +647,18 @@ and `$` can never be injected. Invalid input throws
 
 | Import | Contents |
 | --- | --- |
-| `@chessviewer-org/chess-viewer` | Orthodox FEN, boards, SVG diagrams, LaTeX, themes, colour, image and DPI utilities. |
-| `@chessviewer-org/chess-viewer/rules` | Legal moves, SAN and UCI, making moves, position legality and move animation. |
-| `@chessviewer-org/chess-viewer/fairy` | Fairy cells and walks, Joost de Heer FFEN, fairy-aware FEN and Popeye position parsing. |
-| `@chessviewer-org/chess-viewer/popeye` | Popeye documents, conditions, options and twins, keyword grammar, translation and captions. |
+| `problemist` | Orthodox FEN, boards, SVG diagrams, LaTeX, themes, colour, image and DPI utilities. |
+| `problemist/rules` | Legal moves, SAN and UCI, making moves, position legality and move animation. |
+| `problemist/fairy` | Fairy cells and walks, Joost de Heer FFEN, fairy-aware FEN and Popeye position parsing. |
+| `problemist/popeye` | Popeye documents, conditions, options and twins, keyword grammar, translation and captions. |
 
 Each subpath is a separate bundle entry, so an application loads only what it imports.
 
 ### Legal moves (`/rules`)
 
 ```ts
-import { parseFEN } from '@chessviewer-org/chess-viewer/fairy';
-import { legalMoves, parseUciMove, play, positionFen, positionFromFen, sanMove } from '@chessviewer-org/chess-viewer/rules';
+import { parseFEN } from 'problemist/fairy';
+import { legalMoves, parseUciMove, play, positionFen, positionFromFen, sanMove } from 'problemist/rules';
 
 const fen = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const position = positionFromFen(parseFEN(fen), fen);
@@ -682,7 +678,7 @@ is illegal (missing kings, too many pawns, adjacent kings, the side not to move 
 ### Fairy FEN (`/fairy`)
 
 ```ts
-import { isFairyFEN, namedCell, parseFEN } from '@chessviewer-org/chess-viewer/fairy';
+import { isFairyFEN, namedCell, parseFEN } from 'problemist/fairy';
 
 isFairyFEN('-B7/8/8/8/8/8/8/8')          // → true
 parseFEN('-B7/1*1B6/8/8/8/8/8/8')[1][1]  // → 'wB90' (rotated white bishop)
@@ -692,7 +688,7 @@ namedCell('w', 'G')                      // → 'w@G'  (white grasshopper)
 ### Popeye problems (`/popeye`)
 
 ```ts
-import { compositionCaption, parsePopeye, translatePopeye } from '@chessviewer-org/chess-viewer/popeye';
+import { compositionCaption, parsePopeye, translatePopeye } from 'problemist/popeye';
 
 const source = `BeginProblem
 Author Ann Composer
@@ -714,7 +710,7 @@ translatePopeye(source, 'fr')
 ### Inline piece SVGs
 
 ```ts
-import { getPieceSVG, PIECES } from '@chessviewer-org/chess-viewer';
+import { getPieceSVG, PIECES } from 'problemist';
 
 getPieceSVG('K')   // → '<svg …>…</svg>'  (white king, CBurnett style)
 getPieceSVG('k')   // → '<svg …>…</svg>'  (black king)
@@ -757,7 +753,7 @@ import type {
   HitTestOptions,
   DragMoveResult,
   ClickResolution,
-} from '@chessviewer-org/chess-viewer';
+} from 'problemist';
 ```
 
 ---
@@ -769,7 +765,7 @@ import type {
 - [Changelog](CHANGELOG.md) — what changed in each release.
 - [Contributing](CONTRIBUTING.md) — how to propose and submit changes.
 - [Security policy](SECURITY.md) — how to report a vulnerability.
-- [Discussions](https://github.com/chessviewer-org/chess-viewer-utils/discussions) — questions and ideas.
+- [Discussions](https://github.com/chessviewer-org/problemist/discussions) — questions and ideas.
 
 ---
 

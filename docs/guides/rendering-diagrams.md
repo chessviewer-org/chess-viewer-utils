@@ -7,7 +7,7 @@ HTML, or rasterize downstream.
 ## Basic render
 
 ```ts
-import { generateDiagram } from '@chessviewer-org/chess-viewer';
+import { generateDiagram } from 'problemist';
 
 const svg = generateDiagram({
   fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
@@ -20,7 +20,7 @@ const svg = generateDiagram({
 Use a built-in theme instead of hand-picking colors:
 
 ```ts
-import { generateDiagram, getBoardTheme, themeCoordinateColor } from '@chessviewer-org/chess-viewer';
+import { generateDiagram, getBoardTheme, themeCoordinateColor } from 'problemist';
 
 const theme = getBoardTheme('wood')!;
 

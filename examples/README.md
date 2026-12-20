@@ -1,6 +1,6 @@
 # Examples
 
-Runnable examples for [`@chessviewer-org/chess-viewer`](https://www.npmjs.com/package/@chessviewer-org/chess-viewer).
+Runnable examples for [`problemist`](https://www.npmjs.com/package/problemist).
 
 Each file is self-contained. Run them with [`tsx`](https://github.com/privatenumber/tsx) (no build step needed):
 
@@ -18,4 +18,4 @@ npx tsx examples/themes.ts
 | [`themes.ts`](./themes.ts) | List board themes and piece sets, and pick a contrast-safe coordinate color. |
 
 > The examples import from `../src` so they always track the latest source.
-> When consuming the published package, import from `@chessviewer-org/chess-viewer` instead.
+> When consuming the published package, import from `problemist` instead.

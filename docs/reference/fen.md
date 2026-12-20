@@ -44,7 +44,7 @@ validation in a UI.
 ## Normalization
 
 ```ts
-import { normalizeFEN } from '@chessviewer-org/chess-viewer';
+import { normalizeFEN } from 'problemist';
 
 normalizeFEN('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR');
 // 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1'

@@ -4,11 +4,10 @@ These notes help AI assistants make changes that fit this project.
 
 ## What this is
 
-`@chessviewer-org/chess-viewer` is a **dependency-free chess diagram toolkit**
-that runs in both Node.js and the browser. It parses and edits FEN positions,
-renders self-contained SVG diagrams, and provides color, theme, image, and DPI
-utilities. It powers [chessvision.org](https://chessvision.org) but ships as a
-standalone library.
+`problemist` is a **dependency-free chess problem toolkit**
+that runs in both Node.js and the browser. It parses and edits orthodox and
+fairy FEN, reads and writes Popeye problem documents, generates perft-verified
+legal moves, renders self-contained SVG diagrams and exports LaTeX.
 
 ## Hard constraints
 

@@ -26,7 +26,7 @@ We pledge to act and interact in ways that contribute to an open, welcoming, div
 
 ## Enforcement
 
-Instances of unacceptable behavior may be reported to [contact@chessvision.org](mailto:contact@chessvision.org). All reports will be reviewed promptly and handled confidentially.
+Instances of unacceptable behavior may be reported privately to the maintainers through a [GitHub security advisory](https://github.com/chessviewer-org/problemist/security/advisories/new). All reports will be reviewed promptly and handled confidentially.
 
 Community leaders may remove, edit, or reject contributions that violate this Code of Conduct, and will communicate reasons when appropriate.
 
