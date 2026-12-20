@@ -96,16 +96,16 @@
     "url": "https://github.com/chessviewer-org/problemist/issues"
   },
   "devDependencies": {
-    "@semantic-release/changelog": "^7.0.0",
-    "@semantic-release/commit-analyzer": "^13.0.1",
-    "@semantic-release/git": "^11.0.1",
-    "@semantic-release/github": "^12.0.9",
-    "@semantic-release/npm": "^13.1.5",
-    "@semantic-release/release-notes-generator": "^14.1.0",
+    "@semantic-release/changelog": "^8.0.0",
+    "@semantic-release/commit-analyzer": "^14.0.0",
+    "@semantic-release/git": "^12.0.0",
+    "@semantic-release/github": "^13.0.2",
+    "@semantic-release/npm": "^14.0.1",
+    "@semantic-release/release-notes-generator": "^15.0.1",
     "conventional-changelog-conventionalcommits": "10.2.1",
-    "semantic-release": "^25.0.5",
-    "tsup": "^8.3.0",
-    "typescript": "~7.0.2"
+    "semantic-release": "^26.0.3",
+    "tsup": "^9.0.0",
+    "typescript": "^7.1.2"
   },
   "engines": {
     "node": ">=20"

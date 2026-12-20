@@ -12,55 +12,43 @@ Have an idea? Open a [discussion](../../discussions) or a
 
 ## Released
 
-### v1.0.0 — Foundation
+### v0.1.0 — Composer toolkit
 
-- FEN parsing, validation, and full six-field record parse/serialize.
-- Pure, immutable board manipulation helpers.
-- Self-contained SVG diagram generation with an inline piece set.
-- Board themes, piece sets, quality presets, and contrast-aware lookups.
-- Color, coordinate, history, image, and DPI utilities.
-- Configurable coordinate label color (`coordColor`).
-- Dual ESM + CJS build with full TypeScript types; zero dependencies.
+The first release under the `problemist` name, continuing the library previously
+published as `@chessviewer-org/chess-viewer` 1.0.0 to 1.7.0.
 
-### v1.1.0 — Rendering options & drag-and-drop helpers
-
-- Highlight squares and last-move/threat arrows in `generateDiagram`.
-- Per-square custom colors and a check/checkmate glow indicator.
-- Pixel ↔ square hit-testing (`pointToSquare`, `squareToPoint`) so a UI can
-  build drag-and-drop or click-to-move on top of the board.
-- Pure move helpers for drag interactions: `applyDragMove`, `applyDragRemove`,
-  `applyPaletteDrop`, `resolveClick`.
-- `coordStyle` option (`'border'` | `'inner'`) — inner-board coordinate
-  placement, drawn in the square's own colors like lichess/chess.com.
+- Orthodox FEN, board editing, drag and click move helpers, SVG diagrams with
+  annotations, board themes, image size, DPI and export quality presets.
+- `problemist/rules`: perft-verified legal moves for orthodox and fairy walks,
+  SAN, UCI, position legality and move animation.
+- `problemist/fairy`: the fairy walk catalogue, named cells, Joost de Heer
+  Fairy FEN and board transforms for twins.
+- `problemist/popeye`: Popeye documents, conditions, options and twins,
+  English, French and German translation, captions, problem fields, and solver
+  input and output.
+- `problemist/pgn`: PGN games with comments, annotations and variations,
+  replayed through the rules engine.
+- `problemist/latex`: `skak`, `chessboard` and `diagram` output, including
+  fairy diagrams.
 
 ---
 
 ## Planned
 
-### v1.2.0 — More piece sets
+### v1.0.0 — Stable API
 
-- Bundle additional inline piece sets beyond the default CBurnett style.
-- `getPieceSVG` overload to select a set by id.
-
-### v1.3.0 — PGN & moves
-
-- Lightweight PGN tag/movetext parsing (no full move legality engine).
-- SAN ↔ coordinate helpers built on the existing board utilities.
-
-### v2.0.0 — API consolidation (breaking)
-
-- Revisit naming for consistency across modules.
-- Tighten types where v1 was permissive.
+- Review naming across the entry points and freeze the public API.
+- From 1.0 on, breaking changes only in a new major version.
 
 ---
 
 ## Out of scope
 
-To stay small and dependency-free, the library intentionally does **not** aim to
-be a full chess engine. The following are out of scope:
+`problemist` stays a dependency-free library for composers and their tools.
+The following belong in applications or other packages:
 
-- Legal move generation, check/checkmate detection, or game-state validation.
-- Raster (PNG/JPEG) rendering — `generateDiagram` outputs SVG; rasterization is
-  left to the consumer (canvas, sharp, resvg, etc.). `changeDPI` and
-  `readImageDimensions` exist to support those pipelines.
-- Engine analysis, opening books, or move databases.
+- A built-in solver or search engine; solving is delegated to engines such as
+  Popeye, and `problemist/popeye` prepares their input and reads their output.
+- Raster (PNG/JPEG) rendering — diagrams are SVG; rasterization is left to the
+  consumer. `changeDPI` and `readImageDimensions` support those pipelines.
+- Storage, history, file naming, piece image sets and UI components.

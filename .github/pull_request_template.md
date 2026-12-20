@@ -20,7 +20,7 @@
 - [ ] `npm run validate` passes (types, tests with coverage gates, build and smoke test)
 - [ ] New public exports are documented in README.md
 - [ ] New behavior has at least one test under `tests/`
-- [ ] No `any`, `@ts-ignore`, or non-null `!` assertions added
+- [ ] No `any` or `@ts-ignore` added
 - [ ] Breaking changes are marked with `!` in the PR title and described below
 
 ## Breaking changes
@@ -43,9 +43,5 @@ renderDiagram({ ... })
 <!-- How did you verify this works? Paste relevant test output or describe manual steps -->
 
 ```
-npm test
-
-ℹ tests 72
-ℹ pass 72
-ℹ fail 0
+npm run validate
 ```

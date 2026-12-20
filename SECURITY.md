@@ -1,41 +1,36 @@
 # Security Policy
 
-## Supported Versions
+## Supported versions
 
-| Version | Status | Security Updates |
-|---------|--------|-----------------|
-| 1.x     | Active | Yes |
+| Version | Security updates |
+|---------|------------------|
+| 0.1.x   | Yes |
 
-Only the latest minor of the current major receives security fixes.
+Before 1.0, only the latest `0.x` minor receives fixes.
 
-## Security Properties
+## Security properties
 
-This package is a **zero-dependency utility library**. Its security surface is small:
+`problemist` has **no runtime dependencies**, makes no network requests and needs no DOM. Its security surface is the text it parses and the markup it produces:
 
-- No network requests — all functions are pure transforms or static data
-- No DOM access — works entirely in JavaScript/Node.js without `window` or `document`
-- Input sanitization via `sanitizeInput()`, `sanitizeHexColor()`, `sanitizeFileName()`
-- Prototype-pollution-safe JSON parsing via `safeJSONParse()` (reviver drops `__proto__`, `constructor`, `prototype` keys)
-- FEN strings are length-capped at 93 characters before any parsing (`MAX_FEN_LENGTH`)
-- SVG output escapes all attribute values to prevent XSS when embedded in HTML
+- FEN is capped at 93 characters (`MAX_FEN_LENGTH`), Fairy FEN and Popeye documents have their own bounded limits (`MAX_FFEN_LENGTH`, `MAX_POSITION_LENGTH`, `MAX_COMPOSITION_LENGTH`), and PGN input size and variation depth are bounded, all before any parsing.
+- Malformed input is rejected with a named error instead of being partially accepted.
+- SVG output escapes every attribute and text value, and colours are validated with `sanitizeHexColor()`, so diagrams can be embedded in HTML.
+- LaTeX output escapes user text with `escapeLatex()` and rejects FEN that could inject commands.
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
 **Do not open a public GitHub issue for security vulnerabilities.**
 
-### Option 1 — GitHub Security Advisory (preferred)
-
-1. Go to the [Security tab](https://github.com/chessviewer-org/problemist/security)
-2. Click **"Report a vulnerability"**
-3. Fill in the private advisory form
+1. Go to the [Security tab](https://github.com/chessviewer-org/problemist/security).
+2. Click **Report a vulnerability**.
+3. Fill in the private advisory form.
 
 ### What to include
 
-- Type of vulnerability (XSS, prototype pollution, ReDoS, etc.)
-- Affected version(s) and function(s)
+- Type of vulnerability (XSS, LaTeX injection, ReDoS, unbounded input and so on)
+- Affected version and function
 - Steps to reproduce with a minimal code snippet
 - Potential impact
-- Proof of concept if available
 
 ### Response timeline
 
@@ -43,11 +38,9 @@ This package is a **zero-dependency utility library**. Its security surface is s
 |-------|--------|
 | Initial acknowledgment | ≤ 48 hours |
 | Severity assessment | ≤ 5 business days |
-| Fix + patch release | ≤ 10 business days for high/critical |
-| Public disclosure | After patch is released (coordinated) |
+| Fix and patch release | ≤ 10 business days for high or critical |
+| Public disclosure | After the patch is released |
 
-## Dependency Security
+## Development dependencies
 
-This package has **zero runtime dependencies**. Development dependencies are monitored by [Dependabot](.github/dependabot.yml) with weekly updates.
-
-Run `npm audit` locally to check for known vulnerabilities in dev deps.
+Development dependencies are monitored by [Dependabot](.github/dependabot.yml) and `npm audit`. They are never shipped: the published package contains only `dist/`, the README, the changelog and the licence.
