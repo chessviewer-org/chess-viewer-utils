@@ -4,22 +4,6 @@ import { parsePopeye, serializePopeye } from '../../src/popeye/document/index.ts
 import { popeyeLanguage, popeyeProblems, translatePopeye } from '../../src/popeye/translation/index.ts';
 
 describe('Popeye translation', () => {
-  const VARIANT_TABLES = {
-    circe: 'CirceVariantTypeString',
-    anticirce: 'AntiCirceVariantTypeString',
-    lettered: 'ConditionLetteredVariantTypeString',
-    numbered: 'ConditionNumberedVariantTypeString',
-    sentinelles: 'SentinellesVariantTypeString',
-    grid: 'GridVariantTypeString',
-    kobul: 'KobulVariantTypeString',
-    koeko: 'KoekoVariantTypeString',
-    vaulting: 'VaultingVariantTypeString',
-    mummer: 'mummer_strictness_string',
-    breton: 'BretonVariantTypeString',
-    cast: 'CASTVariantTypeString',
-    takeMake: 'TakeMakeVariantTypeString'
-  } as const;
-
   const ENGLISH = [
     'BeginProblem',
     'Author Mustermann, Max',

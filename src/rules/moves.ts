@@ -33,26 +33,33 @@ function promotionCell(cell: string, letter: string): string {
   return cell === 'P' ? upper : letter;
 }
 
+function setCell(board: string[][], row: number, col: number, cell: string) {
+  board[row] = board[row]!.with(col, cell);
+}
+
 function placeMove(board: string[][], move: Move): void {
   const [fr, fc] = move.from;
   const [tr, tc] = move.to;
-  board[tr]![tc] = move.promotion
-    ? promotionCell(move.piece, move.promotion)
-    : move.piece;
-  board[fr]![fc] = '';
-  if (move.kind === 'enPassant') board[fr]![tc] = '';
+  setCell(
+    board,
+    tr,
+    tc,
+    move.promotion ? promotionCell(move.piece, move.promotion) : move.piece
+  );
+  setCell(board, fr, fc, '');
+  if (move.kind === 'enPassant') setCell(board, fr, tc, '');
   if (move.kind === 'castleShort') {
-    board[fr]![5] = board[fr]![7]!;
-    board[fr]![7] = '';
+    setCell(board, fr, 5, board[fr]![7]!);
+    setCell(board, fr, 7, '');
   }
   if (move.kind === 'castleLong') {
-    board[fr]![3] = board[fr]![0]!;
-    board[fr]![0] = '';
+    setCell(board, fr, 3, board[fr]![0]!);
+    setCell(board, fr, 0, '');
   }
 }
 
 export function play(position: Position, move: Move): Position {
-  const board = position.board.map((rank) => [...rank]);
+  const board = [...position.board];
   placeMove(board, move);
   const [fr, fc] = move.from;
   const [tr, tc] = move.to;
@@ -78,13 +85,12 @@ export function play(position: Position, move: Move): Position {
 }
 
 export function legalMoves(position: Position): Move[] {
-  const board = position.board.map((rank) => [...rank]);
-  const ranks = board.map((rank) => [...rank]);
+  const board = [...position.board];
   return pseudoMoves(position).filter((move) => {
     placeMove(board, move);
     const legal = !kingAttacked(board, position.turn);
-    for (const row of new Set([move.from[0], move.to[0]]))
-      board[row] = [...ranks[row]!];
+    board[move.from[0]] = position.board[move.from[0]]!;
+    board[move.to[0]] = position.board[move.to[0]]!;
     return legal;
   });
 }
