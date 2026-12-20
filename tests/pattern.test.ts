@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { BOARD_THEMES, STARTING_FEN } from './constants.ts';
+import { BOARD_THEMES, STARTING_FEN } from '../src/constants.ts';
 import {
   HATCH_DIVISIONS,
   boardOutlineWidth,
@@ -12,8 +12,8 @@ import {
   hatchPatternSVG,
   hatchSegments,
   isSquarePattern,
-} from './pattern.ts';
-import { generateDiagram } from './svg.ts';
+} from '../src/pattern.ts';
+import { generateDiagram } from '../src/svg.ts';
 
 test('isSquarePattern accepts only solid and hatched', () => {
   assert.ok(isSquarePattern('solid'));

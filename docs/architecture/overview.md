@@ -36,16 +36,26 @@
 | `latex-document.ts` | Multi-position documents: preamble, layout, captions and solutions. |
 | `latex.ts` | Public LaTeX entry points (`generateBoardLatex`, `generateLatexDocument`). |
 | `validation.ts` | Input sanitization helpers. |
-| `index.ts` | Single public entry point — re-exports everything. |
+| `types.ts` | `BoardCell` and `ChessBoard`, the cell model shared by fairy, rules and Popeye code. |
+| `index.ts` | Root entry point for the orthodox toolkit. |
+| `fairy/` | Fairy and composition cells: the walk catalogue, named cells, Joost de Heer FFEN, fairy-aware FEN and Popeye position parsing. Entry: `fairy/index.ts`. |
+| `rules/` | Legal move generation for orthodox and fairy walks (leapers, riders, hoppers, neutral pieces), SAN, UCI, position legality and move animation. Entry: `rules/index.ts`. |
+| `popeye/` | Popeye problem documents (parse and serialize), the condition, option and twinning vocabulary, keyword grammar, French and German translation, and composition captions. Entry: `popeye/index.ts`. |
 
 ## Build pipeline
 
-- **Bundler:** `tsup` emits ESM (`dist/index.js`) and CJS (`dist/index.cjs`)
-  plus declaration files (`dist/index.d.ts` / `.d.cts`).
-- **Entry:** `src/index.ts` is the only entry; everything is re-exported there.
+- **Bundler:** `tsup` emits ESM and CJS for four entries (`index`, `rules/index`,
+  `fairy/index`, `popeye/index`) with shared chunks; `tsc` emits the declaration files.
+- **Entries:** `@chessviewer-org/chess-viewer` plus the subpaths `/rules`, `/fairy`
+  and `/popeye`, so applications load only the domains they use.
 - **Package exports:** the `exports` map in `package.json` resolves `types`,
   `import`, and `require` conditions.
-- **Tests:** the Node.js native test runner executes every `src/*.test.ts` file.
+- **Sources:** relative imports use `.ts` specifiers; `tsc` rewrites them to `.js`
+  (`rewriteRelativeImportExtensions`), so Node.js runs the sources directly.
+- **Tests:** `scripts/test.mjs` runs every `tests/**/*.test.ts` file with the Node.js
+  test runner and its native TypeScript support, in UTC and en-US, and enforces
+  line, branch and function coverage gates with `--coverage`. Move generation is
+  verified against published perft counts.
 - **Release:** `semantic-release` computes the version from Conventional
   Commits, updates the changelog, publishes to npm over OIDC, and cuts a GitHub
   Release.

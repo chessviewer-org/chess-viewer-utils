@@ -1,6 +1,6 @@
 # @chessviewer-org/chess-viewer
 
-Chess diagram generator and FEN utilities. Parse and edit FEN positions, render SVG board diagrams, manipulate boards, work with colors, board themes, presets, images, and history — in Node.js or the browser with **no dependencies and no DOM required**.
+Chess diagram generator and chess-problem toolkit. Parse and edit FEN and fairy FEN, read and translate Popeye problems, generate legal moves for orthodox and fairy pieces, render SVG board diagrams and export LaTeX — in Node.js or the browser with **no dependencies and no DOM required**.
 
 [![npm version](https://img.shields.io/npm/v/@chessviewer-org/chess-viewer)](https://www.npmjs.com/package/@chessviewer-org/chess-viewer)
 [![npm downloads](https://img.shields.io/npm/dm/@chessviewer-org/chess-viewer)](https://www.npmjs.com/package/@chessviewer-org/chess-viewer)
@@ -13,6 +13,7 @@ Chess diagram generator and FEN utilities. Parse and edit FEN positions, render 
 - **Universal** — runs in Node.js and the browser, no DOM, no canvas, no network.
 - **Dual ESM + CJS** with first-class TypeScript types.
 - **Batteries included** — FEN parsing/editing, SVG rendering with an inline piece set, 20 board themes, color & DPI utilities, and more.
+- **Problem chess** — fairy FEN, Popeye documents and translation, and perft-verified legal move generation, on separate entry points.
 
 ---
 
@@ -26,7 +27,7 @@ pnpm add @chessviewer-org/chess-viewer
 yarn add @chessviewer-org/chess-viewer
 ```
 
-**Requirements:** Node.js ≥ 18, or any modern browser.
+**Requirements:** Node.js ≥ 20, or any modern browser. TypeScript ≥ 5.0 for the bundled types.
 
 ---
 
@@ -643,6 +644,70 @@ and `$` can never be injected. Invalid input throws
 `LATEX_MAX_POSITIONS`, `LATEX_DIAGRAM_SIZE_PT`, `escapeLatex`, `pieceCounts`,
 `isLatexPackage`, `isLatexBoardSize`, `LATEX_CAPTION_STYLES`,
 `isLatexCaptionStyle`.
+
+---
+
+### Entry points
+
+| Import | Contents |
+| --- | --- |
+| `@chessviewer-org/chess-viewer` | Orthodox FEN, boards, SVG diagrams, LaTeX, themes, colour, image and DPI utilities. |
+| `@chessviewer-org/chess-viewer/rules` | Legal moves, SAN and UCI, making moves, position legality and move animation. |
+| `@chessviewer-org/chess-viewer/fairy` | Fairy cells and walks, Joost de Heer FFEN, fairy-aware FEN and Popeye position parsing. |
+| `@chessviewer-org/chess-viewer/popeye` | Popeye documents, conditions, options and twins, keyword grammar, translation and captions. |
+
+Each subpath is a separate bundle entry, so an application loads only what it imports.
+
+### Legal moves (`/rules`)
+
+```ts
+import { parseFEN } from '@chessviewer-org/chess-viewer/fairy';
+import { legalMoves, parseUciMove, play, positionFen, positionFromFen, sanMove } from '@chessviewer-org/chess-viewer/rules';
+
+const fen = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const position = positionFromFen(parseFEN(fen), fen);
+
+legalMoves(position).length            // → 20
+const move = parseUciMove(position, 'g1f3')!;
+sanMove(position, move)                // → 'Nf3'
+positionFen(play(position, move))      // → 'rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1'
+```
+
+The generator handles castling rights, en passant, promotion, pins and checks, and the
+fairy walks of the catalogue: leapers, riders (nightrider, zebrarider …), hoppers
+(grasshopper) and neutral pieces. It is verified against the published perft counts of
+the standard test positions. `checkedPosition` and `positionProblem` name why a position
+is illegal (missing kings, too many pawns, adjacent kings, the side not to move in check).
+
+### Fairy FEN (`/fairy`)
+
+```ts
+import { isFairyFEN, namedCell, parseFEN } from '@chessviewer-org/chess-viewer/fairy';
+
+isFairyFEN('-B7/8/8/8/8/8/8/8')          // → true
+parseFEN('-B7/1*1B6/8/8/8/8/8/8')[1][1]  // → 'wB90' (rotated white bishop)
+namedCell('w', 'G')                      // → 'w@G'  (white grasshopper)
+```
+
+### Popeye problems (`/popeye`)
+
+```ts
+import { compositionCaption, parsePopeye, translatePopeye } from '@chessviewer-org/chess-viewer/popeye';
+
+const source = `BeginProblem
+Author Ann Composer
+Pieces White Kc1 Ge4 Black Ka8
+Stipulation h#2
+Condition Circe
+EndProblem`;
+
+parsePopeye(source).commands.map((command) => command.keyword)
+// → ['author', 'stipulation', 'condition']
+compositionCaption(source)
+// → ['Ann Composer', 'h#2 (2+1)', 'Circe', 'Grasshopper (G): e4']
+translatePopeye(source, 'fr')
+// → 'DebutProbleme\nauteur Ann Composer\npieces Blanc Rc1 Se4 Noir Ra8\nenonce h#2\ncondition Circe\nFinProbleme'
+```
 
 ---
 

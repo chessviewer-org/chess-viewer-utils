@@ -13,7 +13,7 @@ export {
   type PieceSymbol,
   type BoardMatrix,
   type ValidationResult,
-} from './fen.js';
+} from './fen.ts';
 
 export {
   parseFENRecord,
@@ -23,7 +23,7 @@ export {
   normalizeFEN,
   type FENRecord,
   type ActiveColor,
-} from './fen-record.js';
+} from './fen-record.ts';
 
 export {
   cloneBoard,
@@ -39,9 +39,9 @@ export {
   hasBothKings,
   type SquareRef,
   type PiecePlacement,
-} from './board.js';
+} from './board.ts';
 
-export { generateDiagram, type DiagramOptions } from './svg.js';
+export { generateDiagram, type DiagramOptions } from './svg.ts';
 
 export {
   isSquarePattern,
@@ -60,7 +60,7 @@ export {
   BOARD_OUTLINE_RATIO,
   type SquarePattern,
   type HatchSegment,
-} from './pattern.js';
+} from './pattern.ts';
 
 export {
   renderHighlightsSVG,
@@ -73,7 +73,7 @@ export {
   type Arrow,
   type CheckIndicator,
   type BoardAnnotations,
-} from './annotations.js';
+} from './annotations.ts';
 
 export {
   pointToSquare,
@@ -86,7 +86,7 @@ export {
   type HitTestOptions,
   type DragMoveResult,
   type ClickResolution,
-} from './interaction.js';
+} from './interaction.ts';
 
 export {
   createBoard,
@@ -95,7 +95,7 @@ export {
   type BoardClassNames,
   type BoardOrientation,
   type BoardSquareRef,
-} from './board-dom.js';
+} from './board-dom.ts';
 
 export {
   generateBoardLatex,
@@ -129,9 +129,9 @@ export {
   type LatexDocumentClass,
   type LatexPaperSize,
   type LatexFontSize,
-} from './latex.js';
+} from './latex.ts';
 
-export { PIECES, getPieceSVG } from './pieces.js';
+export { PIECES, getPieceSVG } from './pieces.ts';
 
 export {
   hexToRgb,
@@ -143,7 +143,7 @@ export {
   relativeLuminance,
   contrastRatio,
   bestTextColor,
-} from './colors.js';
+} from './colors.ts';
 
 export {
   safeJSONParse,
@@ -152,7 +152,7 @@ export {
   sanitizeHexColor,
   sanitizeInput,
   isRecord,
-} from './validation.js';
+} from './validation.ts';
 
 export {
   DEFAULT_LIGHT_SQUARE,
@@ -167,7 +167,7 @@ export {
   type PieceSet,
   type BoardTheme,
   type QualityPreset,
-} from './constants.js';
+} from './constants.ts';
 
 export {
   calculateStatus,
@@ -187,7 +187,7 @@ export {
   type ArchivedHistoryEntry,
   type HistoryFilters,
   type PartitionResult,
-} from './history.js';
+} from './history.ts';
 
 export {
   getCoordinateParams,
@@ -198,9 +198,9 @@ export {
   indicesToSquare,
   type CoordinateParams,
   type SquareBounds,
-} from './coordinates.js';
+} from './coordinates.ts';
 
-export { changeDPI } from './dpi.js';
+export { changeDPI } from './dpi.ts';
 
 export {
   getBoardTheme,
@@ -210,10 +210,10 @@ export {
   getQualityPreset,
   themeContrast,
   themeCoordinateColor,
-} from './themes.js';
+} from './themes.ts';
 
 export {
   readImageDimensions,
   physicalSize,
   type ImageDimensions,
-} from './image.js';
+} from './image.ts';

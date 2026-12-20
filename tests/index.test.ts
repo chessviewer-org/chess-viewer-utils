@@ -5,49 +5,49 @@ import {
   parseFEN, validateFEN, validateFENDetailed, getFENValidationError,
   boardToFEN, createEmptyBoard, isBoardEmpty, describeBoardPosition,
   FENParseError, pieceToName,
-} from './fen.ts';
-import { generateDiagram } from './svg.ts';
-import { boardOutlineWidth } from './pattern.ts';
-import { getPieceSVG } from './pieces.ts';
+} from '../src/fen.ts';
+import { generateDiagram } from '../src/svg.ts';
+import { boardOutlineWidth } from '../src/pattern.ts';
+import { getPieceSVG } from '../src/pieces.ts';
 import {
   hexToRgb, rgbToHex, rgbToHsv, hsvToRgb, hexToHsv, hsvToHex,
   relativeLuminance, contrastRatio, bestTextColor,
-} from './colors.ts';
+} from '../src/colors.ts';
 import {
   safeJSONParse, sanitizeFileName, isValidHexColor, sanitizeHexColor, sanitizeInput,
-} from './validation.ts';
+} from '../src/validation.ts';
 import {
   DEFAULT_LIGHT_SQUARE, DEFAULT_DARK_SQUARE, STARTING_FEN, EMPTY_FEN,
   BOARD_THEMES, QUALITY_PRESETS, PIECE_SETS, PIECE_SET_POPULARITY,
-} from './constants.ts';
+} from '../src/constants.ts';
 import {
   calculateStatus, createHistoryEntry, touchEntry, sortByMostRecent,
   mergeById, applyFilters, partitionByArchiveStatus, convertToArchivedEntry,
   sortArchivedByArchiveDate,
-} from './history.ts';
+} from '../src/history.ts';
 import {
   getCoordinateParams, getSquareBounds, isLightSquare, squareToIndices, indicesToSquare,
-} from './coordinates.ts';
+} from '../src/coordinates.ts';
 import {
   parseFENRecord, buildFENRecord, toggleActiveColor, fenPlacementField, normalizeFEN,
-} from './fen-record.ts';
+} from '../src/fen-record.ts';
 import {
   cloneBoard, getPieceAt, setPieceAt, removePieceAt, movePiece, flipBoard,
   listPieces, countPieces, materialBalance, findKing, hasBothKings,
-} from './board.ts';
+} from '../src/board.ts';
 import {
   getBoardTheme, listThemeIds, getPieceSet, pieceSetsByPopularity,
   getQualityPreset, themeContrast, themeCoordinateColor,
-} from './themes.ts';
-import { readImageDimensions, physicalSize } from './image.ts';
+} from '../src/themes.ts';
+import { readImageDimensions, physicalSize } from '../src/image.ts';
 import {
   renderHighlightsSVG, renderArrowsSVG, renderCheckIndicatorSVG,
   sanitizeAnnotations, isValidHighlight, isValidArrow,
-} from './annotations.ts';
+} from '../src/annotations.ts';
 import {
   pointToSquare, squareToPoint, applyDragMove, applyDragRemove,
   applyPaletteDrop, resolveClick,
-} from './interaction.ts';
+} from '../src/interaction.ts';
 
 const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const START_POS = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';

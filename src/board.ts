@@ -1,5 +1,5 @@
-import { type BoardMatrix, type PieceSymbol } from './fen.js';
-import { squareToIndices, indicesToSquare } from './coordinates.js';
+import { type BoardMatrix, type PieceSymbol } from './fen.ts';
+import { squareToIndices, indicesToSquare } from './coordinates.ts';
 
 export type SquareRef = string | readonly [number, number];
 

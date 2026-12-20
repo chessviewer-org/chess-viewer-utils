@@ -1,5 +1,5 @@
-import { BOARD_THEMES, PIECE_SETS, PIECE_SET_POPULARITY, QUALITY_PRESETS, type BoardTheme, type PieceSet, type QualityPreset } from './constants.js';
-import { bestTextColor, contrastRatio } from './colors.js';
+import { BOARD_THEMES, PIECE_SETS, PIECE_SET_POPULARITY, QUALITY_PRESETS, type BoardTheme, type PieceSet, type QualityPreset } from './constants.ts';
+import { bestTextColor, contrastRatio } from './colors.ts';
 
 export function getBoardTheme(id: string): BoardTheme | null {
   return BOARD_THEMES[id] ?? null;

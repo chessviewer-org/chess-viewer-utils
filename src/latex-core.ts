@@ -1,7 +1,7 @@
-import { isValidArrow, isValidHighlight } from './annotations.js';
-import type { Arrow, SquareHighlight } from './annotations.js';
-import { fenPlacementField, normalizeFEN } from './fen-record.js';
-import { MAX_FEN_LENGTH, validateFENDetailed } from './fen.js';
+import { isValidArrow, isValidHighlight } from './annotations.ts';
+import type { Arrow, SquareHighlight } from './annotations.ts';
+import { fenPlacementField, normalizeFEN } from './fen-record.ts';
+import { MAX_FEN_LENGTH, validateFENDetailed } from './fen.ts';
 
 export const LATEX_PACKAGES = ['skak', 'chessboard', 'diagram'] as const;
 export const LATEX_BOARD_SIZES = ['tiny', 'small', 'normal', 'large'] as const;

@@ -1,5 +1,5 @@
-import { parseFEN, type BoardMatrix } from './fen.js';
-import { getPieceSVG } from './pieces.js';
+import { parseFEN, type BoardMatrix } from './fen.ts';
+import { getPieceSVG } from './pieces.ts';
 import {
   renderHighlightsSVG,
   renderArrowsSVG,
@@ -7,8 +7,8 @@ import {
   sanitizeAnnotations,
   escapeXml,
   type BoardAnnotations,
-} from './annotations.js';
-import { isValidHexColor } from './validation.js';
+} from './annotations.ts';
+import { isValidHexColor } from './validation.ts';
 import {
   boardOutlineWidth,
   hatchBoardPath,
@@ -16,7 +16,7 @@ import {
   pieceHaloRadius,
   pieceHaloStyleSVG,
   type SquarePattern,
-} from './pattern.js';
+} from './pattern.ts';
 
 export interface DiagramOptions {
   fen: string;

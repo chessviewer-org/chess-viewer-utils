@@ -1,11 +1,11 @@
 import {
   type LatexPosition,
   fail,
-} from './latex-core.js';
+} from './latex-core.ts';
 import {
   type LatexLayoutOptions,
   generateLatexDocument,
-} from './latex-document.js';
+} from './latex-document.ts';
 
 export {
   LATEX_BOARD_SIZES,
@@ -25,7 +25,7 @@ export {
   type LatexPackage,
   type LatexPackageMeta,
   type LatexPosition,
-} from './latex-core.js';
+} from './latex-core.ts';
 
 export {
   LATEX_COLUMN_RANGE,
@@ -40,7 +40,7 @@ export {
   type LatexFontSize,
   type LatexLayoutOptions,
   type LatexPaperSize,
-} from './latex-document.js';
+} from './latex-document.ts';
 
 export interface LatexExportConfig extends LatexPosition, LatexLayoutOptions {}
 

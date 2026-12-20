@@ -28,11 +28,11 @@ A contribution is **out of scope** if it:
 git clone https://github.com/chessviewer-org/chess-viewer-utils.git
 cd chess-viewer-utils
 npm install
-npm test        # 107 tests should pass
+npm test        # every test passes
 npm run build   # dist/ should build clean
 ```
 
-Requirements: **Node.js ≥ 18**.
+Requirements: **Node.js ≥ 22.18** to develop (tests run TypeScript natively, with no transpiler). The published package runs on Node.js ≥ 20.
 
 ---
 
@@ -50,9 +50,8 @@ chore/<short-description>
 ### Before every commit
 
 ```bash
-npm run typecheck   # no TypeScript errors
-npm test            # all tests pass
-npm run build       # dist/ builds cleanly
+npm run validate    # type check, tests and build
+npm run test:coverage  # tests with the coverage gates CI enforces
 ```
 
 ### Commit message format
@@ -98,7 +97,7 @@ BREAKING CHANGE: parseFEN is now parseFENString. Update all import sites.
 2. Export it from `src/index.ts`.
 3. Add at least two tests in `src/index.test.ts` — one happy path, one error/edge case.
 4. Document it in `README.md` under the relevant API section.
-5. Run `npm run typecheck && npm test && npm run build`.
+5. Run `npm run validate`.
 
 ### Rules for new exports
 
@@ -112,7 +111,7 @@ BREAKING CHANGE: parseFEN is now parseFENString. Update all import sites.
 ## Opening a pull request
 
 1. Fork the repo and create a branch: `feat/<name>`
-2. Make your changes and run `npm test && npm run build`
+2. Make your changes and run `npm run validate`
 3. Open a PR against `main` with a Conventional Commit title
 4. Fill in the PR template
 5. CI runs automatically — fix anything that fails

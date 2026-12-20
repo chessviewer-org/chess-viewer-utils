@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { createBoard } from './board-dom.ts';
-import { STARTING_FEN } from './constants.ts';
+import { createBoard } from '../src/board-dom.ts';
+import { STARTING_FEN } from '../src/constants.ts';
 
 /* ------------------------------------------------------------------ */
 /* Minimal DOM stub (the module only touches a small surface)         */

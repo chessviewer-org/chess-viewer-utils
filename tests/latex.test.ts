@@ -8,7 +8,7 @@ import {
   LATEX_PACKAGE_META,
   generateBoardLatex,
   isLatexPackage
-} from './latex.ts';
+} from '../src/latex.ts';
 
 const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 const TACTIC_FEN =

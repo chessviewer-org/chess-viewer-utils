@@ -20,7 +20,7 @@ import {
   resolveFen,
   resolvePackage,
   skakLines,
-} from './latex-core.js';
+} from './latex-core.ts';
 
 export const LATEX_DOCUMENT_CLASSES = ['article', 'report', 'book'] as const;
 export const LATEX_PAPER_SIZES = ['a4', 'a5', 'letter'] as const;
@@ -228,10 +228,6 @@ function problemTerms(item: PreparedPosition): string[] {
 
 function joined(parts: string[], separator: string): string {
   return parts.filter(Boolean).join(separator);
-}
-
-function stacked(lines: string[]): string {
-  return lines.filter(Boolean).join('\\\\ ');
 }
 
 function countLabel(fen: string): string {

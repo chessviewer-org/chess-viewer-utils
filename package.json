@@ -1,7 +1,7 @@
 {
   "name": "@chessviewer-org/chess-viewer",
   "version": "1.7.0",
-  "description": "Chess diagram toolkit — parse & edit FEN positions, manipulate boards, render SVG diagrams, export LaTeX, board themes, color, image & DPI utilities. Works in Node.js and browsers.",
+  "description": "Chess diagram toolkit: FEN and fairy FEN, Popeye problem documents and translation, legal move generation, board editing, SVG diagrams, LaTeX export, themes, colour, image and DPI utilities. Works in Node.js and browsers.",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -11,7 +11,23 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
-    }
+    },
+    "./rules": {
+      "types": "./dist/rules/index.d.ts",
+      "import": "./dist/rules/index.js",
+      "require": "./dist/rules/index.cjs"
+    },
+    "./fairy": {
+      "types": "./dist/fairy/index.d.ts",
+      "import": "./dist/fairy/index.js",
+      "require": "./dist/fairy/index.cjs"
+    },
+    "./popeye": {
+      "types": "./dist/popeye/index.d.ts",
+      "import": "./dist/popeye/index.js",
+      "require": "./dist/popeye/index.cjs"
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
@@ -20,11 +36,13 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsup src/index.ts --format esm,cjs --out-dir dist && tsc --emitDeclarationOnly --declaration --declarationMap --outDir dist",
-    "dev": "tsup src/index.ts --format esm,cjs --out-dir dist --watch",
-    "typecheck": "tsc --noEmit",
-    "test": "npx tsx --test src/*.test.ts",
-    "prepublishOnly": "npm run build && npm test"
+    "build": "tsup && tsc -p tsconfig.json --emitDeclarationOnly",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node scripts/test.mjs",
+    "test:coverage": "node scripts/test.mjs --coverage",
+    "validate": "npm run typecheck && npm test && npm run build",
+    "prepublishOnly": "npm run validate"
   },
   "keywords": [
     "chess",
@@ -47,7 +65,12 @@
     "latex",
     "skak",
     "chessviewer",
-    "typescript"
+    "typescript",
+    "popeye",
+    "fairy-chess",
+    "problem-chess",
+    "move-generation",
+    "legal-moves"
   ],
   "author": "ChessViewer <contact@chessvision.org> (https://chessvision.org)",
   "license": "AGPL-3.0",
@@ -76,7 +99,7 @@
     "typescript": "~7.0.2"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "sideEffects": false,
   "publishConfig": {

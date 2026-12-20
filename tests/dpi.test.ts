@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { changeDPI } from './dpi.ts';
+import { changeDPI } from '../src/dpi.ts';
 
 const JFIF_APP0 = [
   0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01, 0x01,

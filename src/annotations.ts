@@ -1,5 +1,5 @@
-import { squareToIndices } from './coordinates.js';
-import { isValidHexColor } from './validation.js';
+import { squareToIndices } from './coordinates.ts';
+import { isValidHexColor } from './validation.ts';
 
 // Types
 export interface SquareHighlight {

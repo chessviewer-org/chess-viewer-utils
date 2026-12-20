@@ -1,4 +1,4 @@
-import { parseFEN, boardToFEN, FENParseError, type BoardMatrix } from './fen.js';
+import { parseFEN, boardToFEN, FENParseError, type BoardMatrix } from './fen.ts';
 
 export type ActiveColor = 'w' | 'b';
 

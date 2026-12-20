@@ -4,9 +4,9 @@ import {
   boardToFEN,
   pieceToName,
   type BoardMatrix,
-} from './fen.js';
-import { DEFAULT_LIGHT_SQUARE, DEFAULT_DARK_SQUARE, STARTING_FEN } from './constants.js';
-import { indicesToSquare, isLightSquare, squareToIndices } from './coordinates.js';
+} from './fen.ts';
+import { DEFAULT_LIGHT_SQUARE, DEFAULT_DARK_SQUARE, STARTING_FEN } from './constants.ts';
+import { indicesToSquare, isLightSquare, squareToIndices } from './coordinates.ts';
 
 /**
  * DOM board builder for chess diagrams — a chessground-style renderer.
@@ -97,7 +97,8 @@ function pieceKeyFor(cell: string): string {
 
 function pieceAltForKey(key: string): string {
   if (!key || key.length !== 2) return 'Piece';
-  const char = key[0] === 'w' ? key[1] : (key[1] ?? '').toLowerCase();
+  const letter = key[1] ?? '';
+  const char = key[0] === 'w' ? letter : letter.toLowerCase();
   return pieceToName(char).replace(/\b\w/g, (ch) => ch.toUpperCase());
 }
 
@@ -199,6 +200,7 @@ export function createBoard(container: HTMLElement, config: BoardConfig = {}): B
     for (let i = 0; i < 64; i++) {
       const [row, col] = visualToLogical(i);
       const btn = squares[i];
+      if (!btn) continue;
       const cell = board[row]?.[col] ?? '';
       const key = pieceKeyFor(cell);
       const bg = isLightSquare(row, col) ? lightSquare : darkSquare;
@@ -233,8 +235,10 @@ export function createBoard(container: HTMLElement, config: BoardConfig = {}): B
 
   function syncCoords(): void {
     for (let i = 0; i < 8; i++) {
-      rankEls[i].textContent = String(orientation === 'black' ? i + 1 : 8 - i);
-      fileEls[i].textContent = FILES[orientation === 'black' ? 7 - i : i] ?? '';
+      const rank = rankEls[i];
+      const file = fileEls[i];
+      if (rank) rank.textContent = String(orientation === 'black' ? i + 1 : 8 - i);
+      if (file) file.textContent = FILES[orientation === 'black' ? 7 - i : i] ?? '';
     }
     coordsRanks.hidden = !coordinates;
     coordsFiles.hidden = !coordinates;
