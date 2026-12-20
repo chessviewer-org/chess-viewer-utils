@@ -50,22 +50,11 @@ The workflow then automatically:
 
 ---
 
-## First release
+## Release history
 
-npm only accepts a Trusted Publisher for a package that already exists, and
-semantic-release starts at 1.0.0 when the repository has no version tag. The
-first version is therefore published by hand from `main`:
-
-```bash
-npm login
-npm run validate
-npm publish --provenance=false
-git tag v0.1.0
-git push origin v0.1.0
-```
-
-Then configure the Trusted Publisher as described above. Later releases go
-through the Release workflow and continue from `v0.1.0`.
+`v0.1.0` was published by hand, because npm only accepts a Trusted Publisher
+for a package that already exists. Every later version goes through the
+Release workflow, which continues from the `v0.1.0` tag.
 
 ---
 

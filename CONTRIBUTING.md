@@ -1,15 +1,15 @@
 # Contributing to problemist
 
-Thanks for contributing! This is an npm utility package — all contributions should keep the library **zero-dependency**, **Node.js + browser compatible**, and **fully typed**.
+Thanks for contributing! `problemist` is a toolkit for chess problem composers. Contributions keep it **dependency-free**, **Node.js and browser compatible** and **fully typed**.
 
 ---
 
 ## Scope
 
-This package exports pure TypeScript utilities. A contribution is in scope if it:
+A contribution is in scope if it serves composers and the tools built for them:
 
 - Fixes a bug in an existing export
-- Adds a new chess-related utility that has no runtime dependencies
+- Adds problem chess support: FEN and Fairy FEN, rules, Popeye, PGN, diagrams or LaTeX
 - Improves TypeScript types or JSDoc
 - Adds or improves tests
 - Fixes documentation
@@ -18,7 +18,7 @@ A contribution is **out of scope** if it:
 
 - Adds a runtime dependency (`dependencies` in package.json)
 - Requires a DOM, `window`, `document`, or browser-only API
-- Adds React/Vue/Svelte components (those belong in a separate package)
+- Adds application concerns such as storage, history, file naming or UI components
 
 ---
 
@@ -28,8 +28,7 @@ A contribution is **out of scope** if it:
 git clone https://github.com/chessviewer-org/problemist.git
 cd problemist
 npm install
-npm test        # every test passes
-npm run build   # dist/ should build clean
+npm run validate   # types, tests with coverage gates, build, smoke test and package check
 ```
 
 Requirements: **Node.js ≥ 22.18** to develop (tests run TypeScript natively, with no transpiler). The published package runs on Node.js ≥ 20.
@@ -50,9 +49,10 @@ chore/<short-description>
 ### Before every commit
 
 ```bash
-npm run validate    # type check, tests and build
-npm run test:coverage  # tests with the coverage gates CI enforces
+npm run validate
 ```
+
+It runs the type check, the tests with the coverage gates CI enforces, the build, an ESM and CJS smoke test of every entry point and a check of the packed files.
 
 ### Commit message format
 
@@ -78,7 +78,7 @@ Examples:
 feat(svg): add highlightSquares option to generateDiagram
 fix(fen): correct parseFEN for FEN strings with extra whitespace
 docs: add squareToIndices example to README
-test(history): add edge cases for applyFilters with dateFrom
+test(pgn): cover nested variations after a comment
 ```
 
 Breaking changes add `!` after the type and a `BREAKING CHANGE:` footer:
@@ -93,17 +93,17 @@ BREAKING CHANGE: parseFEN is now parseFENString. Update all import sites.
 
 ## Adding a new export
 
-1. Add the function to the appropriate `src/*.ts` file.
-2. Export it from `src/index.ts`.
-3. Add at least two tests in `src/index.test.ts` — one happy path, one error/edge case.
-4. Document it in `README.md` under the relevant API section.
+1. Add the function to the module folder it belongs to: `src/core`, `src/fen`, `src/board`, `src/diagram`, `src/image`, `src/rules`, `src/fairy`, `src/popeye`, `src/pgn` or `src/latex`.
+2. Export it from that entry's `index.ts` (`src/index.ts` for the root entry).
+3. Add tests in the matching `tests/<folder>/` file: the expected result and at least one rejected or edge case, with exact assertions.
+4. Document it in `README.md` under the entry's section.
 5. Run `npm run validate`.
 
 ### Rules for new exports
 
-- **No DOM** — no `document`, `window`, `HTMLElement`, `Blob` (unless in `dpi.ts` which already exists for that purpose).
+- **No DOM** — no `document`, `window`, `HTMLElement` or `localStorage`; state a consumer wants to keep is passed in as a parameter.
 - **No runtime deps** — the package has zero runtime dependencies; keep it that way.
-- **TypeScript strict** — no `any`, no `!` non-null assertions, no `@ts-ignore`.
+- **TypeScript strict** — no `any`, no `@ts-ignore`.
 - **Pure functions** — prefer pure functions over stateful modules.
 
 ---

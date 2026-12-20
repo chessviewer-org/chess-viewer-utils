@@ -5,6 +5,10 @@ Developer documentation for `problemist`.
 For installation and a quick-start, see the [project README](../README.md).
 For the public API surface, see the [API reference](../README.md#api-reference).
 
+The package has six entry points: `problemist` (FEN, boards, diagrams, images),
+`problemist/rules`, `problemist/fairy`, `problemist/popeye`, `problemist/pgn`
+and `problemist/latex`. The README documents each of them.
+
 ## Contents
 
 ### Guides
