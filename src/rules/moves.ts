@@ -34,7 +34,9 @@ function promotionCell(cell: string, letter: string): string {
 }
 
 function setCell(board: string[][], row: number, col: number, cell: string) {
-  board[row] = board[row]!.with(col, cell);
+  board[row] = board[row]!.map((current, index) =>
+    index === col ? cell : current
+  );
 }
 
 function placeMove(board: string[][], move: Move): void {
