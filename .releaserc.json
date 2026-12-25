@@ -13,7 +13,7 @@
         { "type": "chore",    "release": false    },
         { "type": "refactor", "release": "patch"  },
         { "type": "test",     "release": false    },
-        { "breaking": true,   "release": "major"  }
+        { "breaking": true,   "release": "minor"  }
       ]
     }],
     ["@semantic-release/release-notes-generator", {

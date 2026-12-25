@@ -29,7 +29,9 @@ open the package and go to **Settings → Trusted Publisher → Add publisher**:
 The `release.yml` workflow is set up so that:
 
 - It declares `permissions: id-token: write`, required for the OIDC token.
-- It upgrades npm to `>= 11.5.1` in CI, which is required for OIDC publishing.
+- It runs on Node.js 26, which semantic-release needs and which includes an npm
+  version with OIDC publishing.
+- Every action is pinned to a commit SHA. Dependabot keeps the pins up to date.
 - `.npmrc` contains **no auth token line** — only the registry and
   `provenance=true`.
 
@@ -42,7 +44,7 @@ The workflow then automatically:
 1. Runs the test suite.
 2. Builds the distributable bundles.
 3. Computes the next version from commit messages
-   (`feat` → minor, `fix` → patch, `BREAKING CHANGE` → major).
+   (`feat` → minor, `fix` → patch, `BREAKING CHANGE` → minor until 1.0).
 4. Updates `CHANGELOG.md`.
 5. Bumps the version in `package.json`.
 6. Publishes to npm over OIDC, with provenance.
@@ -91,11 +93,15 @@ git commit -m "perf: cache piece SVG string parsing"
 # Minor (0.1.0 -> 0.2.0)
 git commit -m "feat: add highlightSquares option to generateDiagram"
 
-# Major (0.x -> 1.0.0)
+# Breaking change before 1.0 (0.1.0 -> 0.2.0)
 git commit -m "feat!: rename generateDiagram to renderDiagram
 
 BREAKING CHANGE: generateDiagram is now renderDiagram"
 ```
+
+No commit message can release 1.0.0 by accident. To release it, set the
+`breaking` rule in `.releaserc.json` to `major` in the pull request that
+introduces the 1.0 API.
 
 ---
 

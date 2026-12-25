@@ -42,7 +42,7 @@
 
 - name: breaking change
   color: "b60205"
-  description: Requires a semver major bump
+  description: Breaks the public API
 
 # ── Area ──────────────────────────────────────────────────────────────────────
 - name: "area: fen"
