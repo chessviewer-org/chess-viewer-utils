@@ -1,36 +1,33 @@
 # Documentation
 
-Developer documentation for `problemist`.
+Start with the [project README](../README.md) for installation and a first example.
 
-For installation and a quick-start, see the [project README](../README.md).
-For the public API surface, see the [API reference](../README.md#api-reference).
+## Reference
 
-The package has six entry points: `problemist` (FEN, boards, diagrams, images),
-`problemist/rules`, `problemist/fairy`, `problemist/popeye`, `problemist/pgn`
-and `problemist/latex`. The README documents each of them.
+One page per topic, with every export of the package.
 
-## Contents
+| Page | Import | Content |
+| --- | --- | --- |
+| [Popeye problems](./reference/popeye.md) | `problemist/popeye` | Read, write, check, translate and solve problems |
+| [Fairy pieces and boards](./reference/fairy.md) | `problemist/fairy` | Fairy FEN, piece names, transforms |
+| [Legal moves](./reference/rules.md) | `problemist/rules` | Moves, SAN, UCI, supported fairy pieces |
+| [LaTeX](./reference/latex.md) | `problemist/latex` | Diagrams and collections |
+| [PGN games](./reference/pgn.md) | `problemist/pgn` | Games with variations |
+| [FEN](./reference/fen.md) | `problemist` | Reading, writing and validation |
+| [Boards](./reference/boards.md) | `problemist` | Editing, drag and drop, coordinates |
+| [Diagrams](./reference/diagrams.md) | `problemist` | SVG boards, annotations, themes |
+| [Images and print sizes](./reference/images.md) | `problemist` | DPI and image dimensions |
 
-### Guides
+## Guides
 
-- [Rendering diagrams](./guides/rendering-diagrams.md) — generate SVG boards,
-  theme them, and keep coordinates legible.
-- [Editing positions](./guides/editing-positions.md) — parse FEN records and
-  manipulate boards immutably.
-- [Export pipeline](./guides/export-pipeline.md) — go from SVG to a
-  print-ready raster with correct DPI.
-- [LaTeX export](./guides/latex-export.md) — single diagrams and whole problem
-  collections for `skak`, `chessboard` and `chess-problem-diagrams`.
+- [Rendering diagrams](./guides/rendering-diagrams.md): themes, coordinates and problem-book style
+- [Editing positions](./guides/editing-positions.md): read, change and write a position
+- [Print-ready images](./guides/export-pipeline.md): from SVG to PNG or JPEG at the right size
+- [LaTeX export](./guides/latex-export.md): layouts, caption styles and installation
 
-### Architecture
+## Project
 
-- [Overview](./architecture/overview.md) — modules, design principles, and the
-  build pipeline.
+- [Architecture](./architecture/overview.md): modules, design and build
+- [Publishing](../PUBLISHING.md): how a release is made
 
-### Reference
-
-- [FEN handling](./reference/fen.md) — what the parser accepts and how records
-  are normalized.
-
-> The full per-function API reference lives in the
-> [README](../README.md#api-reference) and in the shipped TypeScript types.
+Every example in the README, the guides and the reference runs in the test suite, and the result it shows is checked.
