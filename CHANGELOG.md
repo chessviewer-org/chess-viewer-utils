@@ -3,6 +3,19 @@
 All notable changes to `problemist` are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows [Semantic Versioning](https://semver.org/).
 
+## [0.1.1](https://github.com/chessviewer-org/problemist/compare/v0.1.0...v0.1.1) (2026-12-25)
+
+* remove copilot instructions ([#58](https://github.com/chessviewer-org/problemist/issues/58)) ([14c5242](https://github.com/chessviewer-org/problemist/commit/14c52422d23b27bac24c9cc9e588b31c9ba2add1))
+* update release tooling, labeler trigger and docs ([#56](https://github.com/chessviewer-org/problemist/issues/56)) ([d7b1bdd](https://github.com/chessviewer-org/problemist/commit/d7b1bdddb1e4778222e42b01fe93747a387dec5f))
+
+### Bug Fixes
+
+* **rules:** make moves in browsers without array with ([#57](https://github.com/chessviewer-org/problemist/issues/57)) ([8993b2c](https://github.com/chessviewer-org/problemist/commit/8993b2c3dbfc398c49f1036025099d21ba6bf9e1))
+
+### Documentation
+
+* rewrite the package documentation and clarify licensing ([#59](https://github.com/chessviewer-org/problemist/issues/59)) ([494d1ea](https://github.com/chessviewer-org/problemist/commit/494d1ea122f49925382b840e106a7abdf416da75))
+
 ## 0.1.0
 
 First release under the name `problemist`, a toolkit for chess problem composers. The

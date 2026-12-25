@@ -1,6 +1,6 @@
 {
   "name": "problemist",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Chess problem toolkit: orthodox and fairy FEN, Popeye problem documents and translation, perft-verified legal move generation, SVG diagrams and LaTeX export. No dependencies; runs in Node.js and browsers.",
   "type": "module",
   "main": "./dist/index.cjs",
