@@ -1,8 +1,9 @@
 # LaTeX export
 
-`generateBoardLatex` turns one position into LaTeX markup, and
-`generateLatexDocument` typesets a whole collection. Both are pure functions:
-they return a string and never touch the file system or run TeX.
+`generateBoardLatex` turns one position into LaTeX and `generateLatexDocument`
+typesets a whole collection. For fairy pieces use `generatePositionLatex` with the
+`diagram` package. All of them return a string and do not run TeX. The
+[reference](../reference/latex.md) lists every function.
 
 ## Packages
 
@@ -19,16 +20,16 @@ bottom and draws no coordinates, and for `skak`, which cannot draw marks.
 ## A single diagram
 
 ```ts
-import { generateBoardLatex } from "problemist/latex";
+import { generateBoardLatex } from 'problemist/latex';
 
 generateBoardLatex({
-  fen: "r5k1/1b1p1ppp/p7/1p1Q4/2p1r3/PP4Pq/BBP2b1P/R4R1K w - - 0 20",
-  latexPackage: "chessboard",
+  fen: 'r5k1/1b1p1ppp/p7/1p1Q4/2p1r3/PP4Pq/BBP2b1P/R4R1K w - - 0 20',
+  latexPackage: 'chessboard',
   flipped: true,
   showCoords: false,
-  boardSize: "small",
-  highlights: [{ square: "d5" }],
-  arrows: [{ from: "d5", to: "a8", color: "#15781b" }],
+  boardSize: 'small',
+  highlights: [{ square: 'd5' }],
+  arrows: [{ from: 'd5', to: 'a8', color: '#15781b' }],
 });
 ```
 
@@ -39,26 +40,25 @@ belongs.
 ## A collection
 
 ```ts
-import { generateLatexDocument } from "problemist/latex";
+import { generateLatexDocument } from 'problemist/latex';
 
 const tex = generateLatexDocument({
-  latexPackage: "diagram",
-  mode: "document",
-  documentClass: "book",
-  paper: "a5",
+  latexPackage: 'diagram',
+  mode: 'document',
+  documentClass: 'book',
+  paper: 'a5',
   columns: 2,
-  boardSize: "small",
+  boardSize: 'small',
   solutions: true,
-  title: "Two-movers",
-  documentAuthor: "A. Composer",
+  title: 'Two-movers',
+  documentAuthor: 'A. Composer',
   positions: [
     {
-      fen: "8/8/8/3k4/8/4K3/3Q4/8 w - - 0 1",
-      author: "Loyd, Sam",
-      source: "Chess Monthly, 1903",
-      award: "1st Prize",
-      stipulation: "#2",
-      solution: "1.Qd2-c3!",
+      fen: '8/2K5/8/8/8/8/2Q5/2N2k2 w - - 0 1',
+      author: 'Composer, Ann',
+      source: 'Example Magazine, 2026',
+      stipulation: '#2',
+      solution: '1.Qc2-h2! Kf1-e1 2.Qh2-e2#',
     },
   ],
 });
@@ -143,18 +143,20 @@ so `captionRight: '3.1.1.1'` swaps the piece count for a solution count and
 keeps the stipulation on the left.
 
 ```ts
+import { generateLatexDocument } from 'problemist/latex';
+
 generateLatexDocument({
   latexPackage: 'chessboard',
   captionStyle: 'problem',
   pieceCount: true,
   positions: [
     {
-      fen: '8/8/8/3k4/8/4K3/3Q4/8 w - - 0 1',
-      author: 'Loyd, Sam',
-      captionTop: 'In memoriam',
-      captionLeft: 'h#2  2.1;1.1',
+      fen: '8/2K5/8/8/8/8/2Q5/2N2k2 w - - 0 1',
+      author: 'Composer, Ann',
+      captionTop: 'For a friend',
+      captionLeft: '#2',
       captionCenter: 'C+',
-      captionRight: '(2+1)'
+      captionRight: '(3+1)'
     }
   ]
 });

@@ -43,4 +43,4 @@ Before 1.0, only the latest `0.x` minor receives fixes.
 
 ## Development dependencies
 
-Development dependencies are monitored by [Dependabot](.github/dependabot.yml) and `npm audit`. They are never shipped: the published package contains only `dist/`, the README, the changelog and the licence.
+Development dependencies are monitored by [Dependabot](.github/dependabot.yml) and `npm audit`. They are never shipped: the published package contains only `dist/`, the README, the changelog, the licence and the third-party notices.

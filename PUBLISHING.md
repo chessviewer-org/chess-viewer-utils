@@ -72,9 +72,7 @@ npm whoami   # verify you are logged in
 ### 2. Publish
 
 ```bash
-npm run build     # refresh dist/
-npm test          # all tests must pass
-npm publish
+npm publish       # runs npm run validate first
 ```
 
 > **Note:** The repository's `.npmrc` enables `provenance=true`, which only
@@ -101,54 +99,13 @@ BREAKING CHANGE: generateDiagram is now renderDiagram"
 
 ---
 
-## For consumers: checking and installing versions
-
-```bash
-# Latest published version
-npm view problemist version
-
-# All published versions
-npm view problemist versions --json
-
-# Locally installed version
-npm list problemist
-
-# Latest stable
-npm install problemist
-
-# A specific version
-npm install problemist@0.1.0
-
-# Compatible updates (newest 0.1.x before 1.0)
-npm install problemist@^0.1.0
-
-# Patches only
-npm install problemist@~0.1.0
-
-# Upgrade
-npm update problemist
-# or
-npm install problemist@latest
-```
-
----
-
 ## Pre-publish checklist
 
+The Release workflow runs the same checks. Run them before a manual publish:
+
 ```bash
-npm run build      # dist/ is up to date
-npm test           # all 107 tests pass
-npm run typecheck  # no TypeScript errors
-npm pack --dry-run # confirm package contents
+npm run validate   # types, tests, build, smoke test and package contents
+npm pack --dry-run # list the files that will be published
 ```
 
-The `npm pack --dry-run` output should contain only:
-
-- `dist/index.js`
-- `dist/index.cjs`
-- `dist/index.d.ts`
-- `dist/index.d.cts`
-- `README.md`
-- `CHANGELOG.md`
-- `LICENSE`
-- `package.json`
+The package contains `dist/`, `README.md`, `CHANGELOG.md`, `LICENSE`, `THIRD_PARTY_NOTICES.md` and `package.json`.

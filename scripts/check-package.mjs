@@ -6,7 +6,7 @@ const result = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json'], {
 const pack = Array.isArray(result) ? result[0] : Object.values(result)[0];
 const packed = new Set(pack.files.map((file) => file.path));
 
-const required = new Set(['README.md', 'LICENSE', 'package.json']);
+const required = new Set(['README.md', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'package.json']);
 for (const target of Object.values(manifest.exports))
   for (const file of typeof target === 'string' ? [target] : Object.values(target)) required.add(file.replace(/^\.\//, ''));
 

@@ -68,7 +68,7 @@ type(scope): subject
 | `fix` | Bug fix |
 | `perf` | Speed or size improvement |
 | `refactor` | Restructure with no behavior change |
-| `docs` | README, CHANGELOG, JSDoc only |
+| `docs` | Documentation only |
 | `test` | New or updated tests |
 | `chore` | Build, deps, CI |
 
@@ -77,7 +77,7 @@ Examples:
 ```
 feat(svg): add highlightSquares option to generateDiagram
 fix(fen): correct parseFEN for FEN strings with extra whitespace
-docs: add squareToIndices example to README
+docs: add a squareToIndices example
 test(pgn): cover nested variations after a comment
 ```
 
@@ -96,7 +96,8 @@ BREAKING CHANGE: parseFEN is now parseFENString. Update all import sites.
 1. Add the function to the module folder it belongs to: `src/core`, `src/fen`, `src/board`, `src/diagram`, `src/image`, `src/rules`, `src/fairy`, `src/popeye`, `src/pgn` or `src/latex`.
 2. Export it from that entry's `index.ts` (`src/index.ts` for the root entry).
 3. Add tests in the matching `tests/<folder>/` file: the expected result and at least one rejected or edge case, with exact assertions.
-4. Document it in `README.md` under the entry's section.
+4. Document it on the entry's page in `docs/reference/`. A test fails while an export is missing there.
+   In a `ts` example, `// →` after a statement states its result, and the test suite checks it.
 5. Run `npm run validate`.
 
 ### Rules for new exports

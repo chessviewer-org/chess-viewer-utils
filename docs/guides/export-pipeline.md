@@ -1,48 +1,42 @@
-# Export pipeline
+# Print-ready images
 
-`generateDiagram` produces SVG. To deliver a print-ready raster (PNG/JPEG) you
-rasterize the SVG with a tool of your choice, then stamp the correct DPI so the
-physical size is right. This library provides the DPI and dimension helpers; it
-does not rasterize (that keeps it dependency-free).
+`generateDiagram` returns SVG, which is the best format for print when your software accepts it. When you need PNG or JPEG, turn the SVG into pixels with a tool of your choice and then write the resolution into the file. This library does not make the pixels itself.
 
-## 1. Render SVG
+## 1. Choose the size
 
-```ts
-import { generateDiagram } from 'problemist';
-
-const svg = generateDiagram({ fen, size: 1200 }); // render large, then scale down
-```
-
-## 2. Rasterize (your choice of tool)
-
-- **Browser:** draw the SVG to a `<canvas>` and call `canvas.toBlob()`.
-- **Node.js:** use a renderer such as `sharp`, `@resvg/resvg-js`, or `sharp`'s
-  SVG input. These are *your* dependencies, not the library's.
-
-## 3. Stamp DPI
+A board that is 4 inches (10.2 cm) wide at 300 DPI needs 1200 pixels:
 
 ```ts
-import { changeDPI } from 'problemist';
+import { generateDiagram, physicalSize } from 'problemist';
 
-// `blob` is the PNG/JPEG from step 2
-const print = await changeDPI(blob, 300, 'png'); // 300 DPI for print
+physicalSize(1200, 300); // → { inches: 4, mm: 101.6 }
+
+const svg = generateDiagram({ fen: '8/2K5/8/8/8/8/2Q5/2N2k2', size: 1200 });
 ```
 
-`changeDPI` rewrites the PNG `pHYs` chunk or the JPEG JFIF density fields in
-place. It works in both Node.js and the browser because it operates on `Blob` /
-`Uint8Array`.
+`size` is the board alone. Coordinates, the outline and the frame add a little to the image.
 
-## 4. Verify dimensions and physical size
+## 2. Make the pixels
+
+- **Browser:** draw the SVG on a `<canvas>` and call `canvas.toBlob()`.
+- **Node.js:** use a package such as `sharp` or `@resvg/resvg-js`.
+
+## 3. Write the resolution
+
+Without this step most programs assume 72 or 96 DPI and print the image too large.
 
 ```ts
-import { readImageDimensions, physicalSize } from 'problemist';
+import { changeDPI, physicalSize, readImageDimensions } from 'problemist';
 
-const bytes = new Uint8Array(await print.arrayBuffer());
-const dims = readImageDimensions(bytes);     // { width: 1200, height: 1200 }
-physicalSize(dims!.width, 300);              // { inches: 4, mm: 101.6 }
+async function preparePrint(image: Blob) {
+  const print = await changeDPI(image, 300, 'png');
+  const dimensions = readImageDimensions(await print.arrayBuffer());
+  return { print, width: dimensions && physicalSize(dimensions.width, 300) };
+}
 ```
 
-## Quality presets
+`changeDPI` changes the PNG `pHYs` chunk or the JPEG density fields and leaves the pixels alone. It works in Node.js and in the browser.
 
-`QUALITY_PRESETS` maps export multipliers to print/social DPI targets and
-estimated file sizes. Look one up with `getQualityPreset(value)`.
+## Presets
+
+`QUALITY_PRESETS` has four export sizes from 1× (300 DPI) to 4× (1200 DPI) with labels for a menu. See [Images and print sizes](../reference/images.md).
